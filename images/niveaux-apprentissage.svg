@@ -1,0 +1,399 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="ttl desc">
+<title id="ttl">Les 6 niveaux de l'apprentissage</title>
+<desc id="desc">Infographie : de l'étude passive (lecture, écoute) à l'expérience active (enseigner aux autres), avec le taux de rétention associé à chaque méthode.</desc>
+<defs>
+  <style>
+    .t{font-family:'Comic Sans MS','Chalkboard SE','Segoe Print','Comic Neue','Marker Felt',Arial,sans-serif;fill:#1d1d1d}
+    .b{font-weight:700}
+    .lab{font-size:16.5px;font-weight:700}
+    .sm{font-size:13px}
+    .bub{font-size:13px;font-weight:700}
+    .o{stroke:#2b1b12;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+    .ol{stroke:#2b1b12;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;fill:none}
+  </style>
+  <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A8DE6"/><stop offset="1" stop-color="#8CC0F8"/></linearGradient>
+  <linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2EB2CB"/><stop offset="1" stop-color="#86D9E5"/></linearGradient>
+  <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3DBE74"/><stop offset="1" stop-color="#96DFA8"/></linearGradient>
+  <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB92E"/><stop offset="1" stop-color="#FFD875"/></linearGradient>
+  <linearGradient id="gArrow" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#3B6FE0"/><stop offset="0.35" stop-color="#3BBFD0"/><stop offset="0.6" stop-color="#4CC36A"/><stop offset="0.82" stop-color="#F5D142"/><stop offset="1" stop-color="#F59E1B"/>
+  </linearGradient>
+
+  <!-- Tête de personnage (centrée en 0,0) -->
+  <g id="head">
+    <!-- oreilles -->
+    <ellipse cx="-31" cy="6" rx="6.5" ry="8" fill="#F9D2AA" class="o" stroke-width="2.5"/>
+    <ellipse cx="31" cy="6" rx="6.5" ry="8" fill="#F9D2AA" class="o" stroke-width="2.5"/>
+    <path d="M-33,3 q-3,3 0,7 M33,3 q3,3 0,7" class="ol" stroke-width="1.5"/>
+    <!-- visage -->
+    <ellipse rx="31" ry="29.5" fill="#F9D2AA" class="o"/>
+    <ellipse cx="-20" cy="19" rx="5.5" ry="3.2" fill="#F08F7A" opacity="0.5"/>
+    <ellipse cx="20" cy="19" rx="5.5" ry="3.2" fill="#F08F7A" opacity="0.5"/>
+    <path d="M-1.5,15 Q1.5,19 4.5,15.5" class="ol" stroke-width="2"/>
+    <!-- cheveux en épis avec frange -->
+    <path d="M-33,3 Q-41,-20 -27,-33 L-32,-46 L-17,-39 L-15,-54 L-5,-41 L3,-56 L10,-41 L22,-51 L22,-36 L35,-40 L31,-26 Q42,-14 33,3 L29,-9 L24,-14 L19,-23 L14,-13 L8,-23 L2,-13 L-4,-24 L-10,-13 L-17,-23 L-22,-13 L-28,-12Z" fill="#8E4A22" class="o"/>
+    <path d="M-20,-36 Q-14,-30 -16,-24 M-2,-42 Q4,-34 0,-27 M16,-38 Q22,-32 19,-26 M-28,-20 Q-30,-14 -30,-8" fill="none" stroke="#C57A3C" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <!-- Lunettes + yeux ouverts -->
+  <g id="eyes">
+    <path d="M-22.5,4 L-30,2 M22.5,4 L30,2" class="ol" stroke-width="2.2"/>
+    <circle cx="-12.5" cy="5" r="10" fill="#fff" class="ol" stroke-width="2.6"/>
+    <circle cx="12.5" cy="5" r="10" fill="#fff" class="ol" stroke-width="2.6"/>
+    <path d="M-2.5,4 Q0,1 2.5,4" class="ol" stroke-width="2.2"/>
+    <circle cx="-11" cy="6" r="3.8" fill="#1d1d1d"/>
+    <circle cx="14" cy="6" r="3.8" fill="#1d1d1d"/>
+    <circle cx="-12.2" cy="4.8" r="1.3" fill="#fff"/>
+    <circle cx="12.8" cy="4.8" r="1.3" fill="#fff"/>
+  </g>
+  <g id="brows"><path d="M-21,-8 Q-12,-12 -4,-9 M4,-9 Q12,-12 21,-8" class="ol" stroke-width="2.4"/></g>
+  <!-- Cerveau (centré en 0,0) -->
+  <g id="brain">
+    <g fill="#F6A8BA" stroke="#B94A66" stroke-width="3">
+      <circle cx="-20" cy="0" r="20"/><circle cx="0" cy="-9" r="22"/><circle cx="20" cy="0" r="20"/><circle cx="-11" cy="14" r="18"/><circle cx="12" cy="14" r="18"/>
+    </g>
+    <g fill="#F6A8BA">
+      <circle cx="-20" cy="0" r="18.5"/><circle cx="0" cy="-9" r="20.5"/><circle cx="20" cy="0" r="18.5"/><circle cx="-11" cy="14" r="16.5"/><circle cx="12" cy="14" r="16.5"/>
+    </g>
+    <path d="M-4,-28 Q6,-18 -2,-8 M-32,-6 Q-22,-2 -28,8 M28,-8 Q18,-2 26,8 M-2,30 Q4,22 -2,14" fill="none" stroke="#D9728F" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</defs>
+
+<!-- Fond -->
+<rect width="1024" height="1024" fill="#FBF3E0"/>
+
+<!-- ============ TITRE ============ -->
+<g>
+  <path d="M40,44 L56,50 L56,86 L40,96 L52,70Z" fill="#E8B21E" class="o" stroke-width="2.5"/>
+  <path d="M842,36 L826,46 L826,90 L842,80 L830,58Z" fill="#E8B21E" class="o" stroke-width="2.5"/>
+  <rect x="52" y="22" width="778" height="90" rx="10" transform="rotate(-0.6 441 67)" fill="#FFD43B" class="o"/>
+  <text x="441" y="84" text-anchor="middle" class="t b" font-size="48" textLength="720" lengthAdjust="spacingAndGlyphs">Les 6 niveaux de l’apprentissage</text>
+  <g class="ol" stroke-width="3">
+    <path d="M24,34 L38,46 M16,60 L36,62 M36,22 L40,38"/>
+    <path d="M848,24 L840,38 M858,46 L842,50"/>
+  </g>
+</g>
+<!-- Bulle en haut à droite -->
+<g>
+  <path d="M872,98 L852,124 L900,108Z" fill="#fff" class="o"/>
+  <ellipse cx="928" cy="68" rx="84" ry="46" fill="#fff" class="o"/>
+  <g class="t b" font-size="17" text-anchor="middle" font-style="italic">
+    <text x="928" y="62">Plus tu partages,</text>
+    <text x="928" y="85">plus tu apprends !</text>
+  </g>
+  <g class="ol" stroke-width="3"><path d="M1006,40 L1016,30 M1010,60 L1022,60"/></g>
+</g>
+
+<!-- ============ COLONNES ============ -->
+<rect x="8" y="600" width="124" height="197" fill="#C2D2EA" stroke="#2b1b12" stroke-width="1.5"/>
+<rect x="135" y="402" width="127" height="395" fill="url(#gBlue)" stroke="#2b1b12" stroke-width="1.5"/>
+<rect x="267" y="340" width="153" height="457" fill="url(#gTeal)" stroke="#2b1b12" stroke-width="1.5"/>
+<rect x="426" y="282" width="169" height="515" fill="url(#gGreen)" stroke="#2b1b12" stroke-width="1.5"/>
+<rect x="600" y="172" width="402" height="625" fill="url(#gGold)" stroke="#2b1b12" stroke-width="1.5"/>
+
+<!-- Libellés des niveaux -->
+<g class="t lab" text-anchor="middle">
+  <text x="70" y="380">1. Apprendre</text><text x="70" y="402">en lisant et</text><text x="70" y="424">en écoutant</text>
+  <text x="198" y="345">2. Apprendre</text><text x="198" y="367">en observant</text><text x="198" y="389">et analysant</text>
+  <text x="344" y="282">3. Apprendre</text><text x="344" y="304">en tirant des leçons</text><text x="344" y="326">de ses échecs</text>
+  <text x="510" y="222">4. Apprendre</text><text x="510" y="244">en vivant</text><text x="510" y="266">l’expérience</text>
+</g>
+<text x="800" y="159" text-anchor="middle" class="t b" font-size="22">5. Apprendre en formant les autres</text>
+
+<!-- ============ SCÈNE 1 : lire / écouter ============ -->
+<g>
+  <!-- bulle -->
+  <path d="M48,504 L38,528 L74,508Z" fill="#fff" class="o" stroke-width="2.5"/>
+  <ellipse cx="70" cy="478" rx="56" ry="32" fill="#fff" class="o" stroke-width="2.5"/>
+  <g class="t bub" text-anchor="middle" font-size="12"><text x="70" y="472">Super</text><text x="70" y="487">intéressant...</text><text x="70" y="502">ZzZ</text></g>
+  <!-- zzz -->
+  <g class="t b" font-style="italic"><text x="10" y="560" font-size="14">z</text><text x="20" y="548" font-size="18">z</text><text x="32" y="534" font-size="22">Z</text></g>
+  <!-- épaules -->
+  <path d="M16,652 Q20,612 60,608 Q104,610 114,652Z" fill="#4E86D6" class="o"/>
+  <!-- livre -->
+  <path d="M12,644 L58,634 L106,644 L106,668 L58,660 L12,668Z" fill="#fff" class="o" stroke-width="2.5"/>
+  <path d="M58,634 V660 M20,648 L50,642 M20,656 L50,650 M66,642 L98,648 M66,650 L98,656" class="ol" stroke-width="1.5"/>
+  <!-- tête endormie -->
+  <g transform="translate(60,586) rotate(-20) scale(0.9)">
+    <use xlink:href="#head"/>
+    <path d="M-22.5,4 L-30,2 M22.5,4 L30,2" class="ol" stroke-width="2.2"/>
+    <circle cx="-12.5" cy="5" r="10" fill="#fff" class="ol" stroke-width="2.6"/><circle cx="12.5" cy="5" r="10" fill="#fff" class="ol" stroke-width="2.6"/><path d="M-2.5,4 Q0,1 2.5,4" class="ol" stroke-width="2.2"/>
+    <path d="M-19,6 Q-12.5,12 -6,6 M6,6 Q12.5,12 19,6" class="ol" stroke-width="2.4"/>
+    <ellipse cx="0" cy="23" rx="5.5" ry="4" fill="#8B2D2D" class="ol" stroke-width="2"/>
+  </g>
+  <!-- tasse -->
+  <path d="M110,648 q14,2 2,16" class="ol"/>
+  <rect x="82" y="640" width="30" height="30" rx="4" fill="#fff" class="o" stroke-width="2.5"/>
+  <g class="t b" font-size="7.5" text-anchor="middle"><text x="97" y="653">CAFÉ</text><text x="97" y="663">ESPOIR</text></g>
+</g>
+<g class="t sm" text-anchor="middle">
+  <text x="70" y="692" class="b">Méthode:</text>
+  <text x="70" y="708">Lecture et</text><text x="70" y="723">écoute (cours)</text>
+  <text x="70" y="747" class="b">Rétention:</text>
+  <text x="70" y="763">10% (Lecture)</text><text x="70" y="778">5% (Écoute)</text>
+</g>
+
+<!-- ============ SCÈNE 2 : observer / analyser ============ -->
+<g>
+  <path d="M184,492 L176,520 L210,496Z" fill="#fff" class="o" stroke-width="2.5"/>
+  <ellipse cx="198" cy="458" rx="58" ry="38" fill="#fff" class="o" stroke-width="2.5"/>
+  <g class="t bub" text-anchor="middle" font-size="12.5"><text x="198" y="440">Ahh ok !</text><text x="198" y="455">Je vois</text><text x="198" y="470">comment ça</text><text x="198" y="485">marche.</text></g>
+  <!-- tête -->
+  <g transform="translate(186,563) scale(0.95)">
+    <use xlink:href="#head"/><use xlink:href="#eyes"/>
+    <use xlink:href="#brows"/>
+    <path d="M-9,21 Q0,30 9,21" fill="none" class="ol"/>
+  </g>
+  <!-- ordinateur -->
+  <rect x="166" y="592" width="86" height="54" rx="4" fill="#1f2d3d" class="o" stroke-width="2.5"/>
+  <rect x="174" y="598" width="70" height="42" rx="2" fill="#34495e"/>
+  <path d="M200,607 L200,631 L224,619Z" fill="#fff"/>
+  <path d="M154,648 L264,648 L256,659 L162,659Z" fill="#cfd8e3" class="o" stroke-width="2.5"/>
+  <!-- loupe -->
+  <path d="M206,577 L226,600" stroke="#7A4B1E" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="197" cy="566" r="15" fill="#BFE3FF" fill-opacity="0.55" class="o"/>
+  <path d="M188,560 Q192,555 198,555" class="ol" stroke="#fff" stroke-width="2.5"/>
+</g>
+<g class="t sm" text-anchor="middle">
+  <text x="198" y="692" class="b">Méthode:</text>
+  <text x="198" y="708">Démonstration /</text><text x="198" y="723">Audiovisuel</text>
+  <text x="198" y="750" class="b">Rétention:</text>
+  <text x="198" y="769" class="b" font-size="15">20-30%</text>
+</g>
+
+<!-- ============ SCÈNE 3 : tirer des leçons de ses échecs ============ -->
+<g>
+  <!-- ampoule -->
+  <g>
+    <path d="M370,470 L362,462 M395,468 L403,460 M383,458 V449" class="ol" stroke-width="2.5"/>
+    <circle cx="383" cy="478" r="14" fill="#FFE45E" class="o" stroke-width="2.5"/>
+    <rect x="377" y="490" width="12" height="8" rx="2" fill="#aab4be" class="o" stroke-width="2"/>
+  </g>
+  <path d="M316,466 L312,496 L342,470Z" fill="#fff" class="o" stroke-width="2.5"/>
+  <ellipse cx="325" cy="430" rx="54" ry="40" fill="#fff" class="o" stroke-width="2.5"/>
+  <g class="t bub" text-anchor="middle"><text x="325" y="412">Oups !</text><text x="325" y="428">Eh bien...</text><text x="325" y="444">maintenant</text><text x="325" y="460">je sais !</text></g>
+  <g class="t b" font-size="17"><text x="284" y="520">?</text><text x="372" y="530">?</text><text x="294" y="552">?</text></g>
+  <!-- corps -->
+  <path d="M294,584 Q300,572 328,572 Q356,572 364,584 L370,622 L288,622Z" fill="#5C6670" class="o"/>
+  <path d="M296,588 Q280,572 296,552" fill="none" stroke="#2b1b12" stroke-width="12" stroke-linecap="round"/>
+  <path d="M296,588 Q280,572 296,552" fill="none" stroke="#F7CDA4" stroke-width="6" stroke-linecap="round"/>
+  <path d="M360,588 Q376,574 362,556" fill="none" stroke="#2b1b12" stroke-width="12" stroke-linecap="round"/>
+  <path d="M360,588 Q376,574 362,556" fill="none" stroke="#F7CDA4" stroke-width="6" stroke-linecap="round"/>
+  <!-- tête -->
+  <g transform="translate(328,545) scale(0.95)">
+    <use xlink:href="#head"/><use xlink:href="#eyes"/>
+    <path d="M-21,-6 L-6,-11 M6,-11 L21,-6" class="ol" stroke-width="2.4"/>
+    <ellipse cx="0" cy="24" rx="5" ry="5.5" fill="#8B2D2D" class="ol" stroke-width="2.2"/>
+  </g>
+  <!-- boîte FAIL -->
+  <g transform="rotate(-10 350 612)">
+    <rect x="320" y="596" width="62" height="34" fill="#C99A5B" class="o" stroke-width="2.5"/>
+    <rect x="327" y="602" width="48" height="19" fill="#E04545" stroke="#2b1b12" stroke-width="1.5"/>
+    <text x="351" y="617" text-anchor="middle" class="t b" font-size="14" style="fill:#fff">FAIL</text>
+  </g>
+  <!-- papiers froissés -->
+  <g fill="#fff" class="o" stroke-width="2">
+    <path d="M276,630 l10,-9 l11,6 l-3,12 l-15,2z"/>
+    <path d="M300,646 l9,-6 l10,5 l-2,10 l-14,1z"/>
+    <path d="M392,640 l9,-8 l10,6 l-4,11 l-13,0z"/>
+    <path d="M272,652 l8,-5 l9,5 l-3,8 l-11,0z"/>
+    <path d="M356,652 l8,-5 l9,5 l-3,8 l-11,0z"/>
+  </g>
+</g>
+<g class="t sm" text-anchor="middle">
+  <text x="344" y="692" class="b">Méthode:</text>
+  <text x="344" y="708">Discussion &amp;</text><text x="344" y="723">Résolution de</text><text x="344" y="738">problèmes</text>
+  <text x="344" y="760" class="b">Rétention:</text>
+  <text x="344" y="780" class="b" font-size="17">50%</text>
+</g>
+
+<!-- ============ SCÈNE 4 : vivre l'expérience ============ -->
+<g>
+  <!-- rocher -->
+  <path d="M428,684 L430,612 Q450,572 480,562 Q505,554 520,542 Q545,522 555,472 Q570,454 592,464 L595,684Z" fill="#8C7B6B" class="o"/>
+  <path d="M446,640 q14,-10 26,0 M520,600 q12,-12 24,-2 M470,668 q10,-8 22,0 M560,560 q10,-8 20,0" class="ol" stroke="#5e5044" stroke-width="2"/>
+  <path d="M548,684 q4,-18 8,-3 q4,-20 8,0 q4,-14 7,3Z" fill="#3E9E5A" class="o" stroke-width="2"/>
+  <!-- drapeau -->
+  <path d="M568,462 V410" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/>
+  <path d="M568,410 L593,419 L568,430Z" fill="#F2557A" class="o" stroke-width="2.5"/>
+  <!-- sac à dos -->
+  <rect x="452" y="440" width="36" height="54" rx="9" fill="#4CAF50" class="o"/>
+  <path d="M460,454 H480 M460,470 H480" class="ol" stroke-width="2"/>
+  <!-- corps -->
+  <path d="M485,447 Q506,436 531,447 L538,497 L482,497Z" fill="#4A7FD6" class="o"/>
+  <path d="M482,497 L538,497 L541,530 L512,533 L508,516 L500,533 L480,531Z" fill="#8B9A4F" class="o"/>
+  <path d="M486,522 L472,558 L486,563 L498,530Z" fill="#F7CDA4" class="o" stroke-width="2.5"/>
+  <path d="M516,527 L526,540 L538,535 L530,520Z" fill="#F7CDA4" class="o" stroke-width="2.5"/>
+  <ellipse cx="468" cy="565" rx="15" ry="7" fill="#7A4A22" class="o" stroke-width="2.5"/>
+  <ellipse cx="529" cy="543" rx="14" ry="6" fill="#7A4A22" class="o" stroke-width="2.5"/>
+  <!-- bras -->
+  <path d="M534,456 Q552,448 560,432" fill="none" stroke="#2b1b12" stroke-width="12" stroke-linecap="round"/>
+  <path d="M534,456 Q552,448 560,432" fill="none" stroke="#F7CDA4" stroke-width="6" stroke-linecap="round"/>
+  <path d="M486,460 Q472,478 478,498" fill="none" stroke="#2b1b12" stroke-width="12" stroke-linecap="round"/>
+  <path d="M486,460 Q472,478 478,498" fill="none" stroke="#F7CDA4" stroke-width="6" stroke-linecap="round"/>
+  <!-- tête -->
+  <g transform="translate(508,410) scale(0.85)">
+    <use xlink:href="#head"/><use xlink:href="#eyes"/>
+    <use xlink:href="#brows"/>
+    <path d="M-10,20 Q0,32 10,20Z" fill="#8B2D2D" class="ol" stroke-width="2.2"/>
+  </g>
+  <path d="M536,396 q3,6 0,9 q-3,-3 0,-9z M542,410 q3,6 0,9 q-3,-3 0,-9z" fill="#7FC6F5" stroke="#2b1b12" stroke-width="1.5"/>
+  <!-- bulle -->
+  <path d="M498,342 L503,360 L522,346Z" fill="#fff" class="o" stroke-width="2.5"/>
+  <ellipse cx="515" cy="322" rx="52" ry="30" fill="#fff" class="o" stroke-width="2.5"/>
+  <g class="t bub" text-anchor="middle" font-size="14"><text x="515" y="318">Je le fais</text><text x="515" y="335">moi-même !</text></g>
+</g>
+<g class="t sm" text-anchor="middle">
+  <text x="510" y="702" class="b">Méthode:</text>
+  <text x="510" y="718">Pratique directe /</text><text x="510" y="733">Mise en situation</text>
+  <text x="510" y="758" class="b">Rétention:</text>
+  <text x="510" y="780" class="b" font-size="20">75%</text>
+</g>
+
+<!-- ============ SCÈNE 5 : former les autres ============ -->
+<g>
+  <!-- étincelles -->
+  <g class="ol" stroke-width="3"><path d="M690,214 L704,226 M686,242 L704,246 M910,214 L924,204 M910,234 L930,234 M660,262 L676,274"/></g>
+  <!-- bande d'ambiance -->
+  <rect x="601" y="548" width="400" height="125" fill="#E58F17" fill-opacity="0.55"/>
+  <!-- chevalet -->
+  <path d="M868,432 L846,532 M972,432 L994,532 M920,432 V520" stroke="#8A5A2B" stroke-width="6" stroke-linecap="round"/>
+  <rect x="845" y="272" width="150" height="160" fill="#fff" class="o"/>
+  <rect x="850" y="430" width="140" height="7" fill="#8A5A2B" class="o" stroke-width="2"/>
+  <g class="t b" text-anchor="middle" font-size="15"><text x="920" y="308">J’EXPLIQUE</text><text x="920" y="332" font-size="20">=</text><text x="920" y="356">JE COMPRENDS</text><text x="920" y="378">VRAIMENT !</text></g>
+  <path d="M920,420 c-8,-10 -22,-2 -14,10 l14,12 l14,-12 c8,-12 -6,-20 -14,-10Z" transform="translate(0,-26)" fill="#E0314B" class="o" stroke-width="2"/>
+
+  <!-- estrade -->
+  <rect x="655" y="510" width="130" height="38" fill="#B06F2F" class="o"/>
+  <path d="M655,529 H785 M700,510 V548 M742,510 V548" class="ol" stroke="#7A4A22" stroke-width="1.5"/>
+
+  <!-- enseignant : bras gauche -->
+  <path d="M664,402 Q632,396 616,420" fill="none" stroke="#2b1b12" stroke-width="17" stroke-linecap="round"/>
+  <path d="M664,402 Q632,396 616,420" fill="none" stroke="#F7CDA4" stroke-width="11" stroke-linecap="round"/>
+  <!-- jambes + chaussures -->
+  <path d="M662,455 L742,455 L750,502 L716,502 L706,472 L696,502 L658,502Z" fill="#3E6FC0" class="o"/>
+  <ellipse cx="677" cy="507" rx="18" ry="8" fill="#8B5A2B" class="o" stroke-width="2.5"/>
+  <ellipse cx="734" cy="507" rx="18" ry="8" fill="#8B5A2B" class="o" stroke-width="2.5"/>
+  <!-- torse -->
+  <path d="M655,396 Q665,378 702,374 Q738,378 748,396 L752,458 L650,458Z" fill="#fff" class="o"/>
+  <circle cx="701" cy="424" r="10" fill="#FFE45E" class="o" stroke-width="2.2"/>
+  <path d="M696,435 H706 M697,439 H705" class="ol" stroke-width="2"/>
+  <!-- bras droit + baguette -->
+  <path d="M742,402 Q772,392 788,358" fill="none" stroke="#2b1b12" stroke-width="17" stroke-linecap="round"/>
+  <path d="M742,402 Q772,392 788,358" fill="none" stroke="#F7CDA4" stroke-width="11" stroke-linecap="round"/>
+  <path d="M786,358 L845,288" stroke="#7A4B1E" stroke-width="4" stroke-linecap="round"/>
+  <!-- tête -->
+  <g transform="translate(702,335) scale(1.3)">
+    <use xlink:href="#head"/><use xlink:href="#eyes"/>
+    <path d="M-21,-9 Q-12,-16 -4,-10 M4,-10 Q12,-16 21,-9" class="ol" stroke-width="2.2"/>
+    <path d="M-11,20 Q0,34 11,20Z" fill="#8B2D2D" class="ol" stroke-width="2"/>
+    <path d="M-8,21.5 H8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- bulle -->
+  <path d="M752,260 L756,276 L782,262Z" fill="#fff" class="o" stroke-width="2.5"/>
+  <ellipse cx="800" cy="228" rx="90" ry="38" fill="#fff" class="o" stroke-width="2.5"/>
+  <g class="t b" text-anchor="middle" font-size="16"><text x="800" y="223">Alors, voici</text><text x="800" y="243">comment ça marche !</text></g>
+
+  <!-- ===== Public ===== -->
+  <!-- chien -->
+  <ellipse cx="640" cy="647" rx="38" ry="26" fill="#B67A3E" class="o"/>
+  <ellipse cx="640" cy="657" rx="22" ry="17" fill="#fff"/>
+  <ellipse cx="612" cy="628" rx="9" ry="13" transform="rotate(-20 612 628)" fill="#B67A3E" class="o" stroke-width="2.5"/>
+  <ellipse cx="619" cy="588" rx="12" ry="22" transform="rotate(15 619 588)" fill="#7A4A22" class="o" stroke-width="2.5"/>
+  <ellipse cx="676" cy="588" rx="12" ry="22" transform="rotate(-15 676 588)" fill="#7A4A22" class="o" stroke-width="2.5"/>
+  <circle cx="647" cy="592" r="28" fill="#B67A3E" class="o"/>
+  <ellipse cx="647" cy="604" rx="17" ry="13" fill="#F5E6CF"/>
+  <path d="M636,608 Q647,628 658,608Z" fill="#8B2D2D" class="ol" stroke-width="2"/>
+  <ellipse cx="647" cy="619" rx="5" ry="3.5" fill="#F27A8F"/>
+  <ellipse cx="647" cy="597" rx="6" ry="4" fill="#222"/>
+  <circle cx="635" cy="584" r="3.5" fill="#222"/><circle cx="659" cy="584" r="3.5" fill="#222"/>
+  <!-- bulle Wow -->
+  <path d="M624,506 L630,552 L652,508Z" fill="#fff" class="o" stroke-width="2.5"/>
+  <ellipse cx="632" cy="491" rx="32" ry="18" fill="#fff" class="o" stroke-width="2.5"/>
+  <text x="632" y="497" text-anchor="middle" class="t b" font-size="16">Wow !</text>
+
+  <!-- chat -->
+  <ellipse cx="755" cy="651" rx="30" ry="24" fill="#8D95A0" class="o"/>
+  <ellipse cx="755" cy="659" rx="16" ry="14" fill="#fff"/>
+  <path d="M734,588 L733,562 L751,576Z M776,576 L793,562 L792,588Z" fill="#8D95A0" class="o"/>
+  <circle cx="755" cy="601" r="26" fill="#8D95A0" class="o"/>
+  <path d="M748,578 v8 M755,576 v9 M762,578 v8" class="ol" stroke="#5e656f" stroke-width="2"/>
+  <circle cx="746" cy="598" r="3.2" fill="#222"/><circle cx="764" cy="598" r="3.2" fill="#222"/>
+  <path d="M752,605 h6 l-3,4z" fill="#F27A8F"/>
+  <path d="M747,611 Q755,619 763,611" class="ol" stroke-width="2"/>
+  <path d="M736,606 l-14,-3 M736,611 l-14,3 M774,606 l14,-3 M774,611 l14,3" class="ol" stroke-width="1.5"/>
+  <ellipse cx="727" cy="627" rx="7" ry="10" fill="#8D95A0" class="o" stroke-width="2.5"/>
+  <ellipse cx="783" cy="627" rx="7" ry="10" fill="#8D95A0" class="o" stroke-width="2.5"/>
+
+  <!-- lapin -->
+  <ellipse cx="851" cy="652" rx="30" ry="24" fill="#fff" class="o"/>
+  <ellipse cx="837" cy="550" rx="10" ry="30" transform="rotate(-8 837 550)" fill="#fff" class="o"/>
+  <ellipse cx="838" cy="552" rx="4" ry="20" transform="rotate(-8 838 552)" fill="#F6A8BA"/>
+  <ellipse cx="865" cy="548" rx="10" ry="30" transform="rotate(8 865 548)" fill="#fff" class="o"/>
+  <ellipse cx="864" cy="550" rx="4" ry="20" transform="rotate(8 864 550)" fill="#F6A8BA"/>
+  <circle cx="851" cy="606" r="26" fill="#fff" class="o"/>
+  <circle cx="842" cy="601" r="3.2" fill="#222"/><circle cx="860" cy="601" r="3.2" fill="#222"/>
+  <circle cx="835" cy="612" r="5" fill="#F6A8BA" fill-opacity="0.7"/><circle cx="867" cy="612" r="5" fill="#F6A8BA" fill-opacity="0.7"/>
+  <path d="M848,608 h6 l-3,4z" fill="#F27A8F"/>
+  <path d="M845,615 Q851,621 857,615" class="ol" stroke-width="2"/>
+  <ellipse cx="884" cy="624" rx="8" ry="11" transform="rotate(20 884 624)" fill="#fff" class="o" stroke-width="2.5"/>
+  <!-- bulle Merci -->
+  <path d="M926,536 L898,570 L946,540Z" fill="#fff" class="o" stroke-width="2.5"/>
+  <ellipse cx="950" cy="521" rx="42" ry="21" fill="#fff" class="o" stroke-width="2.5"/>
+  <text x="950" y="527" text-anchor="middle" class="t b" font-size="16">Merci !</text>
+
+  <!-- tortue -->
+  <ellipse cx="942" cy="670" rx="9" ry="5" fill="#7CB342" class="o" stroke-width="2"/>
+  <ellipse cx="984" cy="670" rx="9" ry="5" fill="#7CB342" class="o" stroke-width="2"/>
+  <path d="M926,668 Q926,618 963,616 Q1000,620 998,668Z" fill="#4E9A3A" class="o"/>
+  <path d="M938,662 Q946,642 963,638 Q980,642 988,662 M963,638 V666 M946,652 H980" fill="none" stroke="#2b1b12" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="921" cy="647" r="14" fill="#8BC34A" class="o"/>
+  <circle cx="917" cy="644" r="2.2" fill="#222"/>
+  <path d="M912,653 Q918,658 925,653" class="ol" stroke-width="1.8"/>
+</g>
+<g class="t" text-anchor="middle">
+  <text x="801" y="703" class="b" font-size="15">Méthode:</text>
+  <text x="801" y="720" font-size="15">Enseigner aux autres / Transmettre</text>
+  <text x="801" y="750" class="b" font-size="17">Rétention:</text>
+  <text x="801" y="786" class="b" font-size="34">90%</text>
+</g>
+
+<!-- ============ FLÈCHE ============ -->
+<path d="M12,810 H982 V798 L1016,821 L982,844 V832 H12Z" fill="url(#gArrow)" stroke="#2b1b12" stroke-width="1.5" stroke-linejoin="round"/>
+
+<!-- ============ BAS DE PAGE ============ -->
+<text x="24" y="870" class="t b" font-size="22">Étude passive / Théorie</text>
+<text x="790" y="870" class="t b" font-size="22">Expérience active</text>
+
+<!-- cerveau endormi -->
+<g>
+  <g class="t b" font-style="italic"><text x="112" y="930" font-size="16">z</text><text x="124" y="918" font-size="21">z</text><text x="140" y="902" font-size="26">z</text></g>
+  <use xlink:href="#brain" transform="translate(78,942)"/>
+  <path d="M62,948 Q68,953 74,948 M84,948 Q90,953 96,948" class="ol" stroke-width="2"/>
+  <ellipse cx="79" cy="959" rx="3.5" ry="2.5" fill="#8B2D2D"/>
+</g>
+
+<!-- flèche courbe + texte -->
+<g>
+  <path d="M312,906 Q512,1012 706,914" fill="none" stroke="#1d1d1d" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M690,900 L708,913 L688,926" fill="none" stroke="#1d1d1d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="t" font-size="16" text-anchor="middle">
+    <text x="510" y="915">Du “je subis l’information”</text>
+    <text x="510" y="937">au “je la fais vivre” !</text>
+  </g>
+</g>
+
+<!-- cerveau heureux -->
+<g>
+  <g stroke="#F5B800" stroke-width="3.5" stroke-linecap="round">
+    <path d="M812,930 L796,926 M820,910 L806,900 M846,900 L842,889 M880,896 V884 M918,900 L924,889 M944,910 L958,900 M950,934 L968,932"/>
+  </g>
+  <path d="M846,944 L828,926 M916,944 L934,924" fill="none" stroke="#B94A66" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="826" cy="922" r="5" fill="#F6A8BA" stroke="#B94A66" stroke-width="2"/>
+  <circle cx="936" cy="920" r="5" fill="#F6A8BA" stroke="#B94A66" stroke-width="2"/>
+  <path d="M868,972 L862,994 M894,972 L900,994" stroke="#B94A66" stroke-width="3" stroke-linecap="round"/>
+  <path d="M852,996 h14 M896,996 h14" stroke="#B94A66" stroke-width="3.5" stroke-linecap="round"/>
+  <use xlink:href="#brain" transform="translate(881,942)"/>
+  <circle cx="871" cy="944" r="3" fill="#2b1b12"/><circle cx="893" cy="944" r="3" fill="#2b1b12"/>
+  <path d="M870,952 Q882,966 894,952Z" fill="#8B2D2D" stroke="#2b1b12" stroke-width="2" stroke-linejoin="round"/>
+</g>
+</svg>
