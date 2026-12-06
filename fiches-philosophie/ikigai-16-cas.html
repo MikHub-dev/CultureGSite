@@ -100,8 +100,8 @@ a{color:inherit}
 
 <div class="grid" id="grid" aria-label="Les 16 cas">
 <style>
-/* 3 colonnes : les cas 1 à 15 sur 5 rangées, puis le cas 16 étalé sur toute la sixième (la place de 3 vignettes) */
-.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr)) minmax(0,1.5fr);gap:8px}
+/* 3 colonnes × 6 rangées : les 16 cas, puis les 2 vignettes spéciales (mécontents, contents) */
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:8px}
 .thumb{font:inherit;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:4px 8px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:1px 8px;align-items:center;align-content:center;overflow:hidden;min-height:0}
 .thumb:hover{border-color:var(--mute)}
 .thumb[aria-current=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
@@ -109,21 +109,20 @@ a{color:inherit}
 .thumb .nm{font-weight:700;font-size:clamp(9.5px,min(.95vw,1.55vh),13px);line-height:1.12;overflow-wrap:anywhere}
 .thumb .dots{display:flex;gap:5px}
 .thumb .dots b{width:12px;height:12px;border-radius:50%;border:2px solid;display:block}
-.thumb:last-child{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;align-content:center;gap:2px 16px;padding:6px 14px;text-align:center}
-.thumb:last-child .n{font-size:clamp(16px,min(2.8vw,4.6vh),44px);color:var(--ink)}
-.thumb:last-child .nm{font-size:clamp(15px,min(2.5vw,4.2vh),38px);line-height:1.1}
-.thumb:last-child .dots{flex-basis:100%;justify-content:center;gap:9px}
-.thumb:last-child .dots b{width:clamp(10px,min(1.2vw,1.8vh),18px);height:clamp(10px,min(1.2vw,1.8vh),18px)}
+/* vignettes spéciales (cas mécontents / cas contents) et vignettes mises en surbrillance */
+.thumb.spe{grid-template-columns:1fr;justify-items:center;text-align:center;gap:2px;border-style:dashed}
+.thumb.spe .nm{font-size:clamp(11px,min(1.15vw,1.9vh),16px)}
+.thumb.spe .sub{font-size:clamp(9.5px,min(.85vw,1.5vh),12px);color:var(--mute);font-weight:600}
+.thumb.hl,.thumb.spe[aria-pressed=true]{background:#5b21b6;border-color:#5b21b6;border-style:solid;color:#fff}
+.thumb.hl .n,.thumb.spe[aria-pressed=true] .sub{color:rgba(255,255,255,.85)}
+.thumb.hl .dots b{border-color:rgba(255,255,255,.9)!important}
+.thumb.hl[aria-current=true]{box-shadow:0 0 0 3px #fff inset}
 /* écran peu haut et large : une seule ligne par vignette */
 @media (max-height:680px) and (min-width:1200px){
-  .thumb:not(:last-child){grid-template-columns:auto 1fr auto;gap:0 7px;padding:2px 8px}
-  .thumb:not(:last-child) .n{grid-row:auto}
-  .thumb:not(:last-child) .dots{gap:3px}
-  .thumb:not(:last-child) .dots b{width:9px;height:9px;border-width:1.5px}
-}
-@media (max-height:680px){
-  .thumb:last-child{padding:3px 12px;gap:0 14px}
-  .thumb:last-child .dots{flex-basis:auto}
+  .thumb:not(.spe){grid-template-columns:auto 1fr auto;gap:0 7px;padding:2px 8px}
+  .thumb:not(.spe) .n{grid-row:auto}
+  .thumb:not(.spe) .dots{gap:3px}
+  .thumb:not(.spe) .dots b{width:9px;height:9px;border-width:1.5px}
 }
 /* écran peu haut : on resserre la carte de l'état d'esprit pour laisser de la place aux vignettes */
 @media (max-height:680px){
@@ -493,13 +492,34 @@ function show(i){
     for(j=0;j<4;j++) d+='<b style="border-color:'+DARK[keys[j]]+';background:'+(c[keys[j]]?COL[keys[j]]:'transparent')+'"></b>';
     g+='<button class="thumb" data-i="'+i+'" title="'+c.name.replace(/"/g,'&quot;')+'"><span class="n">'+(i+1)+'</span><span class="nm">'+c.name+'</span><span class="dots">'+d+'</span></button>';
   }
+  /* cas « contents » : la bouche sourit (mc > 0) ; cas « mécontents » : elle fait la moue (mc < 0) */
+  var nOk=0; for(i=0;i<16;i++) if(CASES[i].mc>0) nOk++;
+  g+='<button class="thumb spe" data-g="ko" aria-pressed="false" title="Mettre en violet les cas mécontents"><span class="nm">Cas mécontents</span><span class="sub">'+(16-nOk)+' cas</span></button>';
+  g+='<button class="thumb spe" data-g="ok" aria-pressed="false" title="Mettre en violet les cas contents"><span class="nm">Cas contents</span><span class="sub">'+nOk+' cas</span></button>';
   $('grid').insertAdjacentHTML('beforeend',g);
   $('grid').addEventListener('click',function(e){
     var b=e.target.closest('.thumb'); if(!b) return;
+    var gr=b.getAttribute('data-g');
+    if(gr){ setGroup(gr); return; }
     stop(); show(+b.getAttribute('data-i'));
   });
 })();
 
+/* un clic sur une vignette spéciale met en violet foncé tous les cas du groupe ; un second clic l'enlève */
+var group=null;
+function setGroup(g){
+  group=(group===g)?null:g;
+  document.querySelectorAll('.thumb').forEach(function(t){
+    var i=t.getAttribute('data-i');
+    if(i!==null){
+      var happy=CASES[+i].mc>0;
+      t.classList.toggle('hl',(group==='ok'&&happy)||(group==='ko'&&!happy));
+    } else {
+      var on=t.getAttribute('data-g')===group;
+      t.setAttribute('aria-pressed',on?'true':'false');
+    }
+  });
+}
 function stop(){ if(timer){clearInterval(timer);timer=null;} $('play').setAttribute('aria-pressed','false'); $('play').textContent='▶ Auto'; }
 $('prev').onclick=function(){stop();show(idx-1);};
 $('next').onclick=function(){stop();show(idx+1);};
