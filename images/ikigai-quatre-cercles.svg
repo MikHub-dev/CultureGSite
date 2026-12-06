@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 195 930 938" width="930" height="938" role="img" aria-labelledby="ttl desc" font-family="Montserrat,'Helvetica Neue',Arial,sans-serif">
+<title id="ttl">Le schéma de l'ikigai : quatre cercles</title>
+<desc id="desc">Quatre cercles qui se chevauchent : Aimer (en haut), Doué(e) (à gauche), Besoin (à droite) et Payé(e) (en bas). Les recouvrements de deux cercles voisins s'appellent Passion (Aimer et Doué), Vocation (Aimer et Besoin), Mission (Besoin et Payé) et Profession (Doué et Payé). Au centre, là où les quatre cercles se rejoignent : Ikigai.</desc>
+<rect x="130" y="195" width="930" height="938" fill="#f1f3ea"/>
+<g fill-opacity=".55" stroke="#fff" stroke-width="7">
+  <circle cx="598" cy="472" r="240" fill="#ef7c7c"/>
+  <circle cx="408" cy="655" r="245" fill="#e8c07a"/>
+  <circle cx="785" cy="655" r="240" fill="#8fc3e3"/>
+  <circle cx="597" cy="830" r="245" fill="#8bda8f"/>
+</g>
+<g fill="#1d1f1a" text-anchor="middle" font-weight="800">
+  <g font-size="54">
+    <text x="598" y="350">Aimer</text>
+    <text x="278" y="668">Doué(e)</text>
+    <text x="915" y="668">Besoin</text>
+    <text x="597" y="985">Payé(e)</text>
+  </g>
+  <g font-size="34">
+    <text x="468" y="530">Passion</text>
+    <text x="728" y="530">Vocation</text>
+    <text x="738" y="805">Mission</text>
+    <text x="458" y="805">Profession</text>
+  </g>
+  <text x="597" y="668" font-size="46">IKIGAI</text>
+</g>
+</svg>
