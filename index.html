@@ -145,6 +145,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .toc li>a:first-child:hover{color:var(--tc);text-decoration:underline}
 .toc .b{font-size:.62rem;padding:4px 8px}
 .toc .ext{font:400 .8rem/1.3 var(--f-math)}
+.toc .def{flex:1 1 20rem;min-width:0;font:400 .95rem/1.45 var(--f-serif);color:var(--texte-doux)}
 
 .fiche{margin-top:16px;padding:24px 26px;display:grid;gap:12px;border:1px solid var(--trait);border-radius:12px;background:var(--verre);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);scroll-margin-top:calc(var(--entete-h) + 14px)}
 .fiche h3{margin:0;font:500 1.55rem/1.2 var(--f-ui);color:var(--texte);text-wrap:balance}
@@ -2940,14 +2941,11 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   </div>
   <div class="col">
 
-  <article class="fiche" id="philosophie-ikigai">
+  <article class="fiche" id="philosophie-ikigai" data-toc-def="Mot japonais composé de iki (« vie ») et kai / gai (« ce qui vaut la peine »), il désigne ce qui donne envie de se lever le matin ou une « raison d'être » au quotidien.">
     <div class="badges"><span class="b">Définition</span></div>
-    <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px">
-      <h3>IKIGAI</h3>
-      <p>Mot japonais composé de <i>iki</i> (« vie ») et <i>kai</i> / <i>gai</i> (« ce qui vaut la peine »), il désigne ce qui donne envie de se lever le matin ou une « raison d'être » au quotidien.</p>
-    </div>
+    <h3>IKIGAI</h3>
     <figure class="fig large">
-      <img src="images/ikigai-quatre-cercles.svg" width="1200" height="1200" loading="lazy" style="max-width:320px" alt="Schéma de l'ikigai : quatre cercles qui se chevauchent, « ce que vous aimez » en haut, « ce pour quoi vous êtes doué(e) » à gauche, « ce qui est utile au monde » à droite et « ce pour quoi vous pouvez être payé(e) » en bas. Leurs recouvrements deux à deux s'appellent Passion, Vocation, Mission et Profession ; au centre, là où les quatre se rejoignent, se trouve l'ikigai. Quatre bulles décrivent les zones où il manque un cercle : satisfaction mais sentiment d'inutilité ; plaisir et épanouissement mais précarité ; excitation et satisfaction mais sensation de danger ou d'incertitude ; confortable mais sentiment de vide ou d'ennui.">
+      <img src="images/ikigai-quatre-cercles.svg" width="1200" height="1200" loading="lazy" style="max-width:416px" alt="Schéma de l'ikigai : quatre cercles qui se chevauchent, « ce que vous aimez » en haut, « ce pour quoi vous êtes doué(e) » à gauche, « ce qui est utile au monde » à droite et « ce pour quoi vous pouvez être payé(e) » en bas. Leurs recouvrements deux à deux s'appellent Passion, Vocation, Mission et Profession ; au centre, là où les quatre se rejoignent, se trouve l'ikigai. Quatre bulles décrivent les zones où il manque un cercle : satisfaction mais sentiment d'inutilité ; plaisir et épanouissement mais précarité ; excitation et satisfaction mais sensation de danger ou d'incertitude ; confortable mais sentiment de vide ou d'ennui.">
     </figure>
     <p><a href="fiches-philosophie/ikigai-16-cas.html">Les 16 cas de l'ikigai</a></p>
   </article>
@@ -4102,7 +4100,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     fs.forEach(function(f){
       var li = document.createElement('li'); if (f.classList.contains('sous')) li.className = 'sous';
       var a = document.createElement('a'); a.href = '#' + f.id; a.textContent = f.querySelector('h3').textContent; li.appendChild(a);
-      var st = f.querySelectorAll('.badges .b'); if (st.length) { li.appendChild(st[st.length-1].cloneNode(true)); }
+      var st = f.querySelectorAll('.badges .b'), df = f.getAttribute('data-toc-def');
+      if (df) { var sp = document.createElement('span'); sp.className = 'def'; sp.textContent = df; li.appendChild(sp); } /* fiche de définition : la définition remplace la pastille */
+      else if (st.length) { li.appendChild(st[st.length-1].cloneNode(true)); }
       var src = f.querySelector('.src a');
       if (src) { var x = document.createElement('a'); x.className='ext'; x.href = src.href; x.target='_blank'; x.rel='noopener'; x.textContent = 'source ↗'; li.appendChild(x); }
       ol.appendChild(li);
