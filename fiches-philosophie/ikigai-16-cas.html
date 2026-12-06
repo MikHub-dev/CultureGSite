@@ -431,35 +431,36 @@ function scene(c){
 
 /* ---------- Mini-schéma ikigai (zone du cas affiché) ---------- */
 var CIR={A:[598,472,240],B:[785,655,240],P:[597,830,245],D:[408,655,245]};
-function venn(c,accent,grp){
+function isDiag(c){return (c.A&&c.P&&!c.D&&!c.B)||(c.D&&c.B&&!c.A&&!c.P);}
+/* masque de la zone d'un cas : les cercles choisis (ou, pour les paires diagonales, leurs parties propres) moins les cercles exclus */
+function regionMask(c,id){
   var keys=['A','D','B','P'],inc=[],exc=[],i,k;
   for(i=0;i<4;i++){k=keys[i];(c[k]?inc:exc).push(k);}
+  var inner='<rect x="0" y="0" width="1200" height="1200" fill="#fff"/>',blk='';
+  if(isDiag(c)){ inner=''; for(i=0;i<inc.length;i++) inner+='<g clip-path="url(#k'+inc[i]+')"><rect x="0" y="0" width="1200" height="1200" fill="#fff"/></g>'; }
+  else for(i=0;i<inc.length;i++) inner='<g clip-path="url(#k'+inc[i]+')">'+inner+'</g>';
+  for(i=0;i<exc.length;i++) blk+='<circle cx="'+CIR[exc[i]][0]+'" cy="'+CIR[exc[i]][1]+'" r="'+CIR[exc[i]][2]+'" fill="#000"/>';
+  return '<mask id="'+id+'" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="1200">'+inner+blk+'</mask>';
+}
+function inRegion(c,x,y){
+  var keys=['A','D','B','P'],i,k,d,ins,any=false,all=true;
+  for(i=0;i<4;i++){k=keys[i];d=Math.hypot(x-CIR[k][0],y-CIR[k][1])<CIR[k][2];
+    if(c[k]){ if(d) any=true; else all=false; } else if(d) return false; }
+  return isDiag(c)?any:all;
+}
+/* grp : liste de cas à mettre en violet ensemble (vignettes « contents » / « mécontents ») ; sinon le seul cas c */
+function venn(c,accent,grp){
+  var list=grp&&grp.length?grp:[c],i,k;
   var s='<svg viewBox="150 220 890 870" width="230" role="img" aria-label="Zone du schéma ikigai" font-family="Montserrat,Helvetica,Arial,sans-serif"><defs>';
   for(k in CIR) s+='<clipPath id="k'+k+'"><circle cx="'+CIR[k][0]+'" cy="'+CIR[k][1]+'" r="'+CIR[k][2]+'"/></clipPath>';
-  /* Aimer + Payé(e), et Doué(e) + Utile : ces deux paires n'ont aucune zone propre (le centre est recouvert par les deux autres cercles).
-     On colore alors la partie propre de chacun des deux cercles choisis. */
-  var diag=(c.A&&c.P&&!c.D&&!c.B)||(c.D&&c.B&&!c.A&&!c.P);
-  var inner='<rect x="0" y="0" width="1200" height="1200" fill="#fff"/>';
-  if(diag){ inner=''; for(i=0;i<inc.length;i++) inner+='<g clip-path="url(#k'+inc[i]+')"><rect x="0" y="0" width="1200" height="1200" fill="#fff"/></g>'; }
-  else for(i=0;i<inc.length;i++) inner='<g clip-path="url(#k'+inc[i]+')">'+inner+'</g>';
-  var blk='';
-  for(i=0;i<exc.length;i++) blk+='<circle cx="'+CIR[exc[i]][0]+'" cy="'+CIR[exc[i]][1]+'" r="'+CIR[exc[i]][2]+'" fill="#000"/>';
-  s+='<mask id="reg" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="1200">'+inner+blk+'</mask></defs>';
-  for(k in CIR) s+='<circle cx="'+CIR[k][0]+'" cy="'+CIR[k][1]+'" r="'+CIR[k][2]+'" fill="'+COL[k]+'" fill-opacity="'+(c[k]?.42:.12)+'"/>';
-  s+='<g mask="url(#reg)"><rect x="0" y="0" width="1200" height="1200" fill="'+accent+'" fill-opacity=".95"/></g>';
+  for(i=0;i<list.length;i++) s+=regionMask(list[i],'reg'+i);
+  s+='</defs>';
+  for(k in CIR) s+='<circle cx="'+CIR[k][0]+'" cy="'+CIR[k][1]+'" r="'+CIR[k][2]+'" fill="'+COL[k]+'" fill-opacity="'+((grp||c[k])?.42:.12)+'"/>';
+  for(i=0;i<list.length;i++) s+='<g mask="url(#reg'+i+')"><rect x="0" y="0" width="1200" height="1200" fill="'+accent+'" fill-opacity=".95"/></g>';
   for(k in CIR) s+='<circle cx="'+CIR[k][0]+'" cy="'+CIR[k][1]+'" r="'+CIR[k][2]+'" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="7"/>';
-  if(grp){ /* groupe actif : les quatre cercles en violet foncé, leurs intersections restent blanches */
-    var ks=['A','D','B','P'],a,b,pr='';
-    for(a=0;a<4;a++) pr+='<circle cx="'+CIR[ks[a]][0]+'" cy="'+CIR[ks[a]][1]+'" r="'+CIR[ks[a]][2]+'" fill="'+accent+'" fill-opacity=".95"/>';
-    for(a=0;a<4;a++) for(b=a+1;b<4;b++) pr+='<g clip-path="url(#k'+ks[a]+')"><circle cx="'+CIR[ks[b]][0]+'" cy="'+CIR[ks[b]][1]+'" r="'+CIR[ks[b]][2]+'" fill="#fff"/></g>';
-    s+=pr;
-    for(k in CIR) s+='<circle cx="'+CIR[k][0]+'" cy="'+CIR[k][1]+'" r="'+CIR[k][2]+'" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="7"/>';
-    s+='<g font-size="54" font-weight="800" text-anchor="middle" fill="#fff"><text x="598" y="360">Aimer</text><text x="278" y="670">Doué(e)</text><text x="915" y="670">Utile</text><text x="597" y="985">Payé(e)</text></g>';
-    return s+'</svg>';
-  }
-  var solo=(inc.length===1||diag)?inc:[]; /* un seul cercle choisi : son nom est posé sur le violet, on l'écrit en blanc */
-  function lab(k,x,y,t){return '<text x="'+x+'" y="'+y+'"'+(solo.indexOf(k)>=0?' fill="#fff"':'')+'>'+t+'</text>';}
-  s+='<g font-size="54" font-weight="800" text-anchor="middle" fill="#1d1f1a">'+lab('A',598,360,'Aimer')+lab('D',278,670,'Doué(e)')+lab('B',915,670,'Utile')+lab('P',597,985,'Payé(e)')+'</g>';
+  /* un nom posé sur du violet s'écrit en blanc */
+  function lab(x,y,t){var on=false,j;for(j=0;j<list.length;j++) if(inRegion(list[j],x,y)) on=true;return '<text x="'+x+'" y="'+y+'"'+(on?' fill="#fff"':'')+'>'+t+'</text>';}
+  s+='<g font-size="54" font-weight="800" text-anchor="middle" fill="#1d1f1a">'+lab(598,360,'Aimer')+lab(278,670,'Doué(e)')+lab(915,670,'Utile')+lab(597,985,'Payé(e)')+'</g>';
   return s+'</svg>';
 }
 
@@ -480,7 +481,7 @@ function show(i){
   }
   $('chips').innerHTML=h;
   $('sceneBox').innerHTML=scene(c);
-  $('venn').innerHTML=venn(c,ACCENT,group);
+  $('venn').innerHTML=venn(c,ACCENT,grpCases());
   var z=$('zone');
   if(c.zone){z.textContent='Zone « '+c.zone+' » du schéma';}
   else if(c.dia){z.textContent='Zone à 3 cercles du schéma';}
@@ -515,9 +516,10 @@ function show(i){
 })();
 
 /* un clic sur une vignette spéciale met en violet foncé tous les cas du groupe ; un second clic l'enlève */
+function grpCases(){ if(!group) return null; return CASES.filter(function(c){return group==='ok'?c.mc>0:!(c.mc>0);}); }
 function setGroup(g){
   group=(group===g)?null:g;
-  $('venn').innerHTML=venn(CASES[idx],ACCENT,group);
+  $('venn').innerHTML=venn(CASES[idx],ACCENT,grpCases());
   document.querySelectorAll('.thumb').forEach(function(t){
     var i=t.getAttribute('data-i');
     if(i!==null){
