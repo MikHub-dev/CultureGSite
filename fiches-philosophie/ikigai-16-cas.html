@@ -431,7 +431,7 @@ function scene(c){
 
 /* ---------- Mini-schéma ikigai (zone du cas affiché) ---------- */
 var CIR={A:[598,472,240],B:[785,655,240],P:[597,830,245],D:[408,655,245]};
-function venn(c,accent){
+function venn(c,accent,grp){
   var keys=['A','D','B','P'],inc=[],exc=[],i,k;
   for(i=0;i<4;i++){k=keys[i];(c[k]?inc:exc).push(k);}
   var s='<svg viewBox="150 220 890 870" width="230" role="img" aria-label="Zone du schéma ikigai" font-family="Montserrat,Helvetica,Arial,sans-serif"><defs>';
@@ -448,6 +448,15 @@ function venn(c,accent){
   for(k in CIR) s+='<circle cx="'+CIR[k][0]+'" cy="'+CIR[k][1]+'" r="'+CIR[k][2]+'" fill="'+COL[k]+'" fill-opacity="'+(c[k]?.42:.12)+'"/>';
   s+='<g mask="url(#reg)"><rect x="0" y="0" width="1200" height="1200" fill="'+accent+'" fill-opacity=".95"/></g>';
   for(k in CIR) s+='<circle cx="'+CIR[k][0]+'" cy="'+CIR[k][1]+'" r="'+CIR[k][2]+'" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="7"/>';
+  if(grp){ /* groupe actif : les quatre cercles en violet foncé, leurs intersections restent blanches */
+    var ks=['A','D','B','P'],a,b,pr='';
+    for(a=0;a<4;a++) pr+='<circle cx="'+CIR[ks[a]][0]+'" cy="'+CIR[ks[a]][1]+'" r="'+CIR[ks[a]][2]+'" fill="'+accent+'" fill-opacity=".95"/>';
+    for(a=0;a<4;a++) for(b=a+1;b<4;b++) pr+='<g clip-path="url(#k'+ks[a]+')"><circle cx="'+CIR[ks[b]][0]+'" cy="'+CIR[ks[b]][1]+'" r="'+CIR[ks[b]][2]+'" fill="#fff"/></g>';
+    s+=pr;
+    for(k in CIR) s+='<circle cx="'+CIR[k][0]+'" cy="'+CIR[k][1]+'" r="'+CIR[k][2]+'" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="7"/>';
+    s+='<g font-size="54" font-weight="800" text-anchor="middle" fill="#fff"><text x="598" y="360">Aimer</text><text x="278" y="670">Doué(e)</text><text x="915" y="670">Utile</text><text x="597" y="985">Payé(e)</text></g>';
+    return s+'</svg>';
+  }
   var solo=(inc.length===1||diag)?inc:[]; /* un seul cercle choisi : son nom est posé sur le violet, on l'écrit en blanc */
   function lab(k,x,y,t){return '<text x="'+x+'" y="'+y+'"'+(solo.indexOf(k)>=0?' fill="#fff"':'')+'>'+t+'</text>';}
   s+='<g font-size="54" font-weight="800" text-anchor="middle" fill="#1d1f1a">'+lab('A',598,360,'Aimer')+lab('D',278,670,'Doué(e)')+lab('B',915,670,'Utile')+lab('P',597,985,'Payé(e)')+'</g>';
@@ -455,7 +464,7 @@ function venn(c,accent){
 }
 
 /* ---------- Interface ---------- */
-var idx=0,timer=null;
+var idx=0,timer=null,group=null;
 function $(id){return document.getElementById(id);}
 function tick(){return '<svg viewBox="0 0 20 20"><path d="M3 10.5 L8 15.5 L17 5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
 function cross(){return '<svg viewBox="0 0 20 20"><path d="M4 4 L16 16 M16 4 L4 16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>';}
@@ -471,7 +480,7 @@ function show(i){
   }
   $('chips').innerHTML=h;
   $('sceneBox').innerHTML=scene(c);
-  $('venn').innerHTML=venn(c,ACCENT);
+  $('venn').innerHTML=venn(c,ACCENT,group);
   var z=$('zone');
   if(c.zone){z.textContent='Zone « '+c.zone+' » du schéma';}
   else if(c.dia){z.textContent='Zone à 3 cercles du schéma';}
@@ -506,9 +515,9 @@ function show(i){
 })();
 
 /* un clic sur une vignette spéciale met en violet foncé tous les cas du groupe ; un second clic l'enlève */
-var group=null;
 function setGroup(g){
   group=(group===g)?null:g;
+  $('venn').innerHTML=venn(CASES[idx],ACCENT,group);
   document.querySelectorAll('.thumb').forEach(function(t){
     var i=t.getAttribute('data-i');
     if(i!==null){
