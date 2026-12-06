@@ -100,23 +100,46 @@ a{color:inherit}
 
 <div class="grid" id="grid" aria-label="Les 16 cas">
 <style>
-.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px}
+/* 3 colonnes : les cas 1 à 15 sur 5 rangées, puis le cas 16 étalé sur toute la sixième (la place de 3 vignettes) */
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr)) minmax(0,1.5fr);gap:8px}
 .thumb{font:inherit;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:4px 8px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:1px 8px;align-items:center;align-content:center;overflow:hidden;min-height:0}
 .thumb:hover{border-color:var(--mute)}
 .thumb[aria-current=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
 .thumb .n{font-weight:800;font-size:clamp(14px,1.4vw,20px);grid-row:span 2;color:var(--mute)}
-.thumb .nm{font-weight:700;font-size:clamp(10.5px,.95vw,13px);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.thumb .nm{font-weight:700;font-size:clamp(9.5px,min(.95vw,1.55vh),13px);line-height:1.12;overflow-wrap:anywhere}
 .thumb .dots{display:flex;gap:5px}
 .thumb .dots b{width:12px;height:12px;border-radius:50%;border:2px solid;display:block}
-@media (max-width:860px){.grid,.note{display:none}}
+.thumb:last-child{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;align-content:center;gap:2px 16px;padding:6px 14px;text-align:center}
+.thumb:last-child .n{font-size:clamp(16px,min(2.8vw,4.6vh),44px);color:var(--ink)}
+.thumb:last-child .nm{font-size:clamp(15px,min(2.5vw,4.2vh),38px);line-height:1.1}
+.thumb:last-child .dots{flex-basis:100%;justify-content:center;gap:9px}
+.thumb:last-child .dots b{width:clamp(10px,min(1.2vw,1.8vh),18px);height:clamp(10px,min(1.2vw,1.8vh),18px)}
+/* écran peu haut et large : une seule ligne par vignette */
+@media (max-height:680px) and (min-width:1200px){
+  .thumb:not(:last-child){grid-template-columns:auto 1fr auto;gap:0 7px;padding:2px 8px}
+  .thumb:not(:last-child) .n{grid-row:auto}
+  .thumb:not(:last-child) .dots{gap:3px}
+  .thumb:not(:last-child) .dots b{width:9px;height:9px;border-width:1.5px}
+}
+@media (max-height:680px){
+  .thumb:last-child{padding:3px 12px;gap:0 14px}
+  .thumb:last-child .dots{flex-basis:auto}
+}
+/* écran peu haut : on resserre la carte de l'état d'esprit pour laisser de la place aux vignettes */
+@media (max-height:680px){
+  .info{padding:8px 14px;gap:12px}
+  #venn svg{width:100px}
+  .info .zone{margin-bottom:3px}
+  .info h2{font-size:15px;margin-bottom:2px}
+  .info p{font-size:11.5px;line-height:1.3;margin-bottom:4px}
+  .gauge{margin:14px 12px 2px 0;height:14px}
+  .gt,.gl{font-size:10.5px}
+}
+@media (max-width:1150px){.main{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+@media (max-width:860px){.grid{display:none}}
 </style>
 </div>
-<p class="note">Les noms Passion, Vocation, Mission, Profession et Ikigai, ainsi que les quatre phrases « … mais … » des zones à trois cercles, viennent du schéma d’origine. Les autres cas sont nommés ici. ← → du clavier pour naviguer.</p>
 </section>
-<style>
-.note{flex:none;margin:0;font-size:11px;color:var(--mute);text-align:center;line-height:1.3}
-@media (max-height:640px){.note{display:none}}
-</style>
 </main>
 
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="Le schéma de l’ikigai">
