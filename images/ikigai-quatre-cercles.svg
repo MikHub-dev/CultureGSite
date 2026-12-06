@@ -1,26 +1,123 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 195 930 938" width="930" height="938" role="img" aria-labelledby="ttl desc" font-family="Montserrat,'Helvetica Neue',Arial,sans-serif">
-<title id="ttl">Le schéma de l'ikigai : quatre cercles</title>
-<desc id="desc">Quatre cercles qui se chevauchent : Aimer (en haut), Doué(e) (à gauche), Besoin (à droite) et Payé(e) (en bas). Les recouvrements de deux cercles voisins s'appellent Passion (Aimer et Doué), Vocation (Aimer et Besoin), Mission (Besoin et Payé) et Profession (Doué et Payé). Au centre, là où les quatre cercles se rejoignent : Ikigai.</desc>
-<rect x="130" y="195" width="930" height="938" fill="#f1f3ea"/>
-<g fill-opacity=".55" stroke="#fff" stroke-width="7">
-  <circle cx="598" cy="472" r="240" fill="#ef7c7c"/>
-  <circle cx="408" cy="655" r="245" fill="#e8c07a"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0.3" x2="1" y2="0">
+      <stop offset="0" stop-color="#bebec7"/>
+      <stop offset="1" stop-color="#f1f1f4"/>
+    </linearGradient>
+    <!-- A = rouge (haut), B = bleu (droite), C = vert (bas), D = orange (gauche) -->
+    <clipPath id="cA"><circle cx="598" cy="472" r="240"/></clipPath>
+    <clipPath id="cB"><circle cx="785" cy="655" r="240"/></clipPath>
+    <clipPath id="cC"><circle cx="597" cy="830" r="245"/></clipPath>
+    <clipPath id="cD"><circle cx="408" cy="655" r="245"/></clipPath>
+  </defs>
+
+  <rect width="1200" height="1200" fill="url(#bg)"/>
+
+  <!-- Titre -->
+  <text x="600" y="128" text-anchor="middle" font-size="100" font-weight="800" fill="#000" letter-spacing="-3">L’ikigai</text>
+
+  <!-- Cercles de base -->
+  <circle cx="598" cy="472" r="240" fill="#f07d7d"/>
   <circle cx="785" cy="655" r="240" fill="#8fc3e3"/>
   <circle cx="597" cy="830" r="245" fill="#8bda8f"/>
-</g>
-<g fill="#1d1f1a" text-anchor="middle" font-weight="800">
-  <g font-size="54">
-    <text x="598" y="350">Aimer</text>
-    <text x="278" y="668">Doué(e)</text>
-    <text x="915" y="668">Besoin</text>
-    <text x="597" y="985">Payé(e)</text>
+  <circle cx="408" cy="655" r="245" fill="#e8c07a"/>
+
+  <!-- Intersections de deux cercles -->
+  <g clip-path="url(#cA)"><circle cx="408" cy="655" r="245" fill="#e8a07f"/></g>
+  <g clip-path="url(#cA)"><circle cx="785" cy="655" r="240" fill="#c77df0"/></g>
+  <g clip-path="url(#cB)"><circle cx="597" cy="830" r="245" fill="#8ed9c8"/></g>
+  <g clip-path="url(#cC)"><circle cx="408" cy="655" r="245" fill="#c3d68a"/></g>
+
+  <!-- Intersections de trois cercles -->
+  <g clip-path="url(#cA)"><g clip-path="url(#cD)"><circle cx="785" cy="655" r="240" fill="#ec82c2"/></g></g>
+  <g clip-path="url(#cA)"><g clip-path="url(#cB)"><circle cx="597" cy="830" r="245" fill="#8e8fd9"/></g></g>
+  <g clip-path="url(#cA)"><g clip-path="url(#cD)"><circle cx="597" cy="830" r="245" fill="#e6e57a"/></g></g>
+  <g clip-path="url(#cB)"><g clip-path="url(#cC)"><circle cx="408" cy="655" r="245" fill="#a9c46a"/></g></g>
+
+  <!-- Centre : intersection des quatre -->
+  <g clip-path="url(#cA)"><g clip-path="url(#cB)"><g clip-path="url(#cC)"><circle cx="408" cy="655" r="245" fill="#fdfdfd"/></g></g></g>
+
+  <!-- Contours blancs -->
+  <g fill="none" stroke="#fff" stroke-opacity="0.85" stroke-width="5">
+    <circle cx="598" cy="472" r="240"/>
+    <circle cx="785" cy="655" r="240"/>
+    <circle cx="597" cy="830" r="245"/>
+    <circle cx="408" cy="655" r="245"/>
   </g>
-  <g font-size="34">
-    <text x="468" y="530">Passion</text>
-    <text x="728" y="530">Vocation</text>
-    <text x="738" y="805">Mission</text>
-    <text x="458" y="805">Profession</text>
+
+  <!-- Libellés des cercles -->
+  <g fill="#111" text-anchor="middle" font-weight="500">
+    <text x="597" y="323" font-size="32">Ce que vous</text>
+    <text x="597" y="376" font-size="40" font-weight="800">AIMEZ</text>
+
+    <text x="278" y="595" font-size="32">Ce pour</text>
+    <text x="278" y="639" font-size="32">quoi vous</text>
+    <text x="278" y="683" font-size="32">êtes</text>
+    <text x="278" y="736" font-size="40" font-weight="800">DOUÉ(E)</text>
+
+    <text x="915" y="617" font-size="32">Ce dont le</text>
+    <text x="915" y="661" font-size="32">monde a</text>
+    <text x="915" y="714" font-size="40" font-weight="800">BESOIN</text>
+
+    <text x="597" y="937" font-size="32">Ce pour quoi vous</text>
+    <text x="597" y="981" font-size="32">pouvez être</text>
+    <text x="597" y="1034" font-size="40" font-weight="800">PAYÉ(E)</text>
+
+    <text x="597" y="672" font-size="40" font-weight="800">IKIGAI</text>
   </g>
-  <text x="597" y="668" font-size="46">IKIGAI</text>
-</g>
+
+  <!-- Libellés des intersections -->
+  <g fill="#fff" font-size="34" font-weight="800" text-anchor="middle" letter-spacing="1">
+    <text transform="translate(457 513) rotate(45)">PASSION</text>
+    <text transform="translate(745 513) rotate(-45)">VOCATION</text>
+    <text transform="translate(450 813) rotate(-45)">PROFESSION</text>
+    <text transform="translate(731 813) rotate(45)">MISSION</text>
+  </g>
+
+  <!-- Lignes pointillées -->
+  <g stroke="#111" stroke-width="4" stroke-dasharray="13 11" fill="none">
+    <line x1="494" y1="657" x2="257" y2="368"/>
+    <line x1="594" y1="555" x2="885" y2="320"/>
+    <line x1="700" y1="657" x2="938" y2="947"/>
+    <line x1="594" y1="764" x2="305" y2="1000"/>
+  </g>
+  <g fill="#000">
+    <circle cx="494" cy="657" r="9"/>
+    <circle cx="594" cy="555" r="9"/>
+    <circle cx="700" cy="657" r="9"/>
+    <circle cx="594" cy="764" r="9"/>
+  </g>
+
+  <!-- Bulles de commentaire -->
+  <g font-size="21" font-style="italic">
+    <rect x="41" y="309" width="208" height="112" rx="22" fill="#e4e47a"/>
+    <g fill="#5b5b2a" text-anchor="end">
+      <text x="243" y="340">Satisfaction mais</text>
+      <text x="243" y="375">sentiment</text>
+      <text x="243" y="410">d’inutilité</text>
+    </g>
+
+    <rect x="889" y="259" width="216" height="112" rx="22" fill="#ee82c4"/>
+    <g fill="#6e2556">
+      <text x="904" y="290">Plaisir et</text>
+      <text x="904" y="325">épanouissement</text>
+      <text x="904" y="360">mais précarité</text>
+    </g>
+
+    <rect x="944" y="853" width="216" height="190" rx="22" fill="#9090e0"/>
+    <g fill="#2b2b72">
+      <text x="957" y="890">Excitation et</text>
+      <text x="957" y="925">satisfaction mais</text>
+      <text x="957" y="960">sensation de</text>
+      <text x="957" y="995">danger ou</text>
+      <text x="957" y="1030">d’incertitude</text>
+    </g>
+
+    <rect x="77" y="950" width="224" height="112" rx="22" fill="#a8c466"/>
+    <g fill="#3a4718" text-anchor="end">
+      <text x="289" y="979">Confortable mais</text>
+      <text x="289" y="1014">sentiment de vide</text>
+      <text x="289" y="1049">ou d’ennui</text>
+    </g>
+  </g>
 </svg>
