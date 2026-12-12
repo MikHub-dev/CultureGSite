@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<script src="https://mikhub-dev.github.io/RoutineSite/famzak-verrou.js?v=3" onerror="document.documentElement.hidden=true"></script>
+<meta name="robots" content="noindex, nofollow">
+<title>La coquille d'œuf solide mais cassable — CultureGSite</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f4f1ea;--card:#fffdf8;--ink:#20302c;--mut:#5d6b66;--line:#ddd6c6;--stage:#e9e4d8;--acc:#1f7a68}
+@media (prefers-color-scheme:dark){:root{--bg:#111816;--card:#18211e;--ink:#e8efe9;--mut:#9fb0a9;--line:#2c3a35;--stage:#1f2a26;--acc:#5ecbb2}}
+:root[data-theme="dark"]{--bg:#061026;--card:#0b1734;--ink:#e8efff;--mut:#a3b1cf;--line:#223461;--stage:#122148;--acc:#5fd4ff;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f4f1ea;--card:#fffdf8;--ink:#20302c;--mut:#5d6b66;--line:#ddd6c6;--stage:#e9e4d8;--acc:#1f7a68}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+h1{font:700 clamp(26px,5vw,40px)/1.15 Georgia,serif;margin:0 0 8px}
+h2{font:700 22px Georgia,serif;margin:36px 0 10px}
+p{margin:6px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html#physique-coquille-oeuf" style="color:var(--mut);font-weight:700;font-size:14px;text-decoration:none">← CultureGSite · Physique et sciences</a></p>
+<style>
+.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0}
+.stage{position:relative;background:var(--stage);border-radius:10px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;aspect-ratio:4/3;touch-action:pan-y;cursor:grab;user-select:none}
+.stage button{position:absolute;right:8px;bottom:8px}
+button{font:inherit;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+.card h3{margin:10px 0 2px;font-size:17px}
+.card p{font-size:14.5px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:8px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+</style>
+<h1>La coquille « solide mais cassable »</h1>
+<p class="mut">Comment un œuf d'oiseau résiste dehors et cède dedans (étude sur l'œuf d'émeu, <em>Nature</em>, décembre 2026), puis 7 applications imaginables. Faites glisser une image pour la faire pivoter. Ce sont des schémas, pas à l'échelle.</p>
+
+<h2>1. Le mécanisme découvert</h2>
+<div class="card">
+  <div class="stage" data-scene="meca"></div>
+  <div class="steps" id="steps">
+    <button data-s="0">① Les couches</button>
+    <button data-s="1">② Choc extérieur</button>
+    <button data-s="2">③ L'incubation</button>
+    <button data-s="3">④ L'éclosion</button>
+    <button id="auto" aria-pressed="true">Enchaînement auto</button>
+  </div>
+  <p id="expl" aria-live="polite"></p>
+  <div class="legend">
+    <span><i style="background:#3f7f6e"></i>Coquille calcifiée</span>
+    <span><i style="background:#e8cf94"></i>Cônes mamillaires (environ ⅓ de l'épaisseur chez la plupart des espèces étudiées)</span>
+    <span><i style="background:#d98c8c"></i>Membrane interne</span>
+  </div>
+</div>
+
+<h2>2. Sept hypothèses d'application</h2>
+<p class="mut">Ces idées extrapolent le principe : l'étude ne les a ni fabriquées ni testées.</p>
+<div class="grid">
+  <article class="card"><div class="stage" data-scene="emballage"></div><h3>Emballages</h3><p>La coque encaisse les chocs du transport, puis s'ouvre en quartiers sous une petite poussée intérieure.</p></article>
+  <article class="card"><div class="stage" data-scene="casque"></div><h3>Casques et protections</h3><p>Couche dure, plots et doublure souple : l'impact s'étale en onde au lieu de se concentrer en un point.</p></article>
+  <article class="card"><div class="stage" data-scene="evacuation"></div><h3>Sécurité et évacuation</h3><p>Un vitrage qui renvoie un projectile venu du dehors, mais vole en éclats quand on le frappe de dedans.</p></article>
+  <article class="card"><div class="stage" data-scene="capsule"></div><h3>Médecine</h3><p>Une capsule dont les liaisons internes s'affaiblissent avec le temps, avant de s'ouvrir et de libérer son contenu.</p></article>
+  <article class="card"><div class="stage" data-scene="dome"></div><h3>Architecture</h3><p>Un dôme mince : la courbure conduit les charges vers le sol, le long de la forme.</p></article>
+  <article class="card"><div class="stage" data-scene="eco"></div><h3>Matériaux écologiques</h3><p>Grains minéraux et fibres protéiques s'assemblent en composite, qui pourrait ensuite se décomposer.</p></article>
+  <article class="card"><div class="stage" data-scene="elevage"></div><h3>Élevage</h3><p>Mieux prévoir la casse et les éclosions difficiles. À vérifier chez la poule pour chaque mécanisme.</p></article>
+</div>
+
+<p class="mut" style="margin-top:28px;font-size:14px">Page rédigée par Claude. Sources : le résumé de l'article de <a href="https://www.nature.com/articles/s41586-026-11323-8" target="_blank" rel="noopener" style="color:var(--acc)">Nature</a> et <a href="https://www.princeton.edu/news/2026/12/02/princeton-research-reveals-marvels-strong-breakable-birds-egg" target="_blank" rel="noopener" style="color:var(--acc)">l'actualité de Princeton</a> (2 décembre 2026). L'article complet n'a pas été lu.</p>
+
+<script>
+(()=>{
+const TAU=Math.PI*2, cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=x=>{x=cl(x);return x*x*(3-2*x)}, seg=(t,a,b)=>ease((t-a)/(b-a)), lerp=(a,b,k)=>a+(b-a)*k;
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const SHELL='#3f7f6e', CONE='#e8cf94', MEMB='#d98c8c', RED='#d9483b', GOLD='#e9a23b', BLUE='#4a86c5';
+
+function engine(){
+  const items=[]; const g={items};
+  g.poly=(p,c,o={})=>items.push({k:'p',p,c,o});
+  g.line=(a,b,c,w=1.5,o={})=>items.push({k:'l',p:[a,b],c,w,o});
+  g.ball=(c,r,col,o={})=>items.push({k:'b',p:[c],r,c:col,o});
+  g.text=(p,s,o={})=>items.push({k:'t',p:[p],s,o});
+  g.surf=(f,nu,nv,c,o)=>{for(let i=0;i<nu;i++)for(let j=0;j<nv;j++)g.poly([f(i/nu,j/nv),f((i+1)/nu,j/nv),f((i+1)/nu,(j+1)/nv),f(i/nu,(j+1)/nv)],typeof c=='function'?c(i,j):c,o)};
+  g.prism=(top,bot,c,o)=>{g.poly(top,c,o);g.poly([...bot].reverse(),c,o);const n=top.length;for(let i=0;i<n;i++)g.poly([top[i],bot[i],bot[(i+1)%n],top[(i+1)%n]],c,o)};
+  g.cone=(base,tip,r,c,o)=>{for(let i=0;i<6;i++){const a=i/6*TAU,b=(i+1)/6*TAU;g.poly([add(base,[Math.cos(a)*r,0,Math.sin(a)*r]),add(base,[Math.cos(b)*r,0,Math.sin(b)*r]),tip],c,o)}};
+  g.arrow=(from,to,c,w=4)=>{g.line(from,to,c,w);const d=sub(to,from),L=Math.hypot(...d)||1,u=mul(d,1/L);const s=Math.abs(u[1])>.9?[1,0,0]:[0,1,0];const e=sub(to,mul(u,14));g.poly([to,add(e,mul(s,8)),sub(e,mul(s,8))],c,{flat:1})};
+  return g;
+}
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const light=(()=>{const v=[-.45,.75,.6],L=Math.hypot(...v);return v.map(x=>x/L)})();
+
+function render(view,items){
+  const cy=Math.cos(view.yaw),sy=Math.sin(view.yaw),cp=Math.cos(view.pitch),sp=Math.sin(view.pitch);
+  const rot=p=>{const x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy;return[x,p[1]*cp-z*sp,p[1]*sp+z*cp]};
+  const proj=q=>{const k=900/(900-q[2])*view.zoom;return[(200+q[0]*k).toFixed(1),(150-q[1]*k).toFixed(1),k]};
+  const out=items.map(it=>{const q=it.p.map(rot);let z=q.reduce((s,v)=>s+v[2],0)/q.length;if(it.k=='t')z=1e4;return{it,q,z:z+(it.o.z||0)}}).sort((a,b)=>a.z-b.z);
+  let s='';
+  for(const {it,q} of out){
+    const P=q.map(proj), o=it.o, op=o.a==null?1:o.a; if(op<=.01)continue;
+    if(it.k=='p'){
+      let f=it.c;
+      if(!o.flat){const a=sub(q[1],q[0]),b=sub(q[2],q[0]);let n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];const L=Math.hypot(...n)||1;n=mul(n,1/L);if(n[2]<0)n=mul(n,-1);
+        const d=.58+.55*Math.max(0,n[0]*light[0]+n[1]*light[1]+n[2]*light[2]);f='rgb('+hex(it.c).map(v=>Math.min(255,v*d)|0)+')'}
+      s+=`<polygon points="${P.map(p=>p[0]+','+p[1]).join(' ')}" fill="${f}" fill-opacity="${op}" stroke="${o.edge||f}" stroke-opacity="${op}" stroke-width="${o.edge?.8:.5}" stroke-linejoin="round"/>`;
+    }else if(it.k=='l'){
+      s+=`<line x1="${P[0][0]}" y1="${P[0][1]}" x2="${P[1][0]}" y2="${P[1][1]}" stroke="${it.c}" stroke-width="${(it.w*P[0][2]).toFixed(2)}" stroke-linecap="round" opacity="${op}"/>`;
+    }else if(it.k=='b'){
+      const r=(it.r*P[0][2]).toFixed(1);
+      s+=`<circle cx="${P[0][0]}" cy="${P[0][1]}" r="${r}" fill="${it.c}" opacity="${op}"/><circle cx="${P[0][0]-r*.3}" cy="${P[0][1]-r*.3}" r="${r*.3}" fill="#fff" opacity="${op*.35}"/>`;
+    }else{
+      s+=`<text x="${P[0][0]}" y="${P[0][1]}" text-anchor="middle" font-size="${o.size||13}" font-weight="600" fill="var(--ink)" stroke="var(--stage)" stroke-width="3" paint-order="stroke" opacity="${op}">${it.s}</text>`;
+    }
+  }
+  return s;
+}
+
+/* ---------- mécanisme ---------- */
+const DUR=[6,7,6,8];
+let step=0, stepStart=0, autoPlay=true;
+const EXPL=[
+ "La coquille est un composite bombé. Dehors, une couche de carbonate de calcium dur ; dessous, de petits cônes arrondis ; tout au fond, une membrane fine et étirable à laquelle les cônes sont attachés.",
+ "Un poids appuie dehors, comme un parent qui couve. Les cônes agissent comme de minuscules entailles où des fissures peuvent démarrer. Mais la courbure, les cônes et la membrane répartissent ensemble la contrainte et dissipent l'énergie : la membrane reste entière et retient le tout.",
+ "Pendant l'incubation, l'attache entre la membrane et les cônes s'affaiblit (l'embryon puise aussi du calcium dans les cônes pour construire ses os). L'œuf devient plus fragile de l'intérieur.",
+ "Le poussin pique du bec. Une fois entaillée, la membrane se déchire très facilement ; les cônes concentrent la contrainte et les fissures filent dans les espaces entre eux. La coquille cède."
+];
+const N=7, W=30, curve=(x,z)=>-(x*x+z*z)/520;
+function meca(g,t){
+  const el=t-stepStart;
+  if(autoPlay&&el>DUR[step]) setStep((step+1)%4,t);
+  const u=cl((t-stepStart)/DUR[step]);
+  const press=step==1?seg(u,.08,.45)-seg(u,.82,.98):0;
+  const weak=step==2?seg(u,.1,.8):step==3?1:0;
+  const peck=step==3?seg(u,.05,.3):0, tear=step==3?seg(u,.3,.45):0, brk=step==3?seg(u,.45,.85):0;
+  const explode=step==0?Math.sin(Math.PI*cl(u*1.15)):0;
+  const dip=(x,z)=>-press*26*Math.exp(-(x*x+z*z)/3200);
+  const Y=(x,z)=>curve(x,z)+dip(x,z)+20;
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+    const x=(i-(N-1)/2)*W, z=(j-(N-1)/2)*W, r=Math.hypot(x,z);
+    const k=brk*cl(1.6-r/75), dir=r?[x/r,0,z/r]:[0,0,0];
+    const off=add(mul(dir,k*48),[0,k*(70-r*.4),0]);
+    const spin=k*(rnd(i*9+j)-.5)*40;
+    const corner=(dx,dz,h)=>{const X=x+dx*W/2,Z=z+dz*W/2;return add([X,Y(X,Z)+h+dx*spin*.5+dz*spin*.3,Z],off)};
+    const ex=explode*42;
+    const top=[corner(-1,-1,30+ex),corner(1,-1,30+ex),corner(1,1,30+ex),corner(-1,1,30+ex)];
+    const bot=[corner(-1,-1,5+ex),corner(1,-1,5+ex),corner(1,1,5+ex),corner(-1,1,5+ex)];
+    const crack=(press>.6&&r<50)||(brk>0&&r<80);
+    g.prism(top,bot,SHELL,{edge:crack?'#f4e3b0':null});
+    const base=add([x,Y(x,z)+5,z],off), len=18-(step>1?weak*3*cl(1-r/90):0);
+    g.cone(base,add(base,[0,-len,0]),W*.45,CONE);
+    if(weak>.3&&brk<.2&&(i+j)%2==0&&r<80) g.ball(add(base,[0,-len-1-weak*2,0]),2.2,'#ffffff',{a:weak*(.6+.4*Math.sin(t*5+i+j)),z:40});
+  }
+  const M=12, S=N*W/M, mdrop=explode*40+weak*4;
+  for(let i=0;i<M;i++)for(let j=0;j<M;j++){
+    const x0=-N*W/2+i*S, z0=-N*W/2+j*S, cx=x0+S/2, cz=z0+S/2, r=Math.hypot(cx,cz);
+    const k=tear*cl(1.5-r/55), dir=[cx/(r||1),0,cz/(r||1)];
+    const v=(X,Z)=>add([X,Y(X,Z)-14-mdrop,Z],add(mul(dir,k*34),[0,-k*(24+rnd(i*13+j)*16)-brk*10,0]));
+    g.poly([v(x0,z0),v(x0+S,z0),v(x0+S,z0+S),v(x0,z0+S)],press>.5&&r<45?'#e8a0a0':MEMB,{a:step==3?.55:.92,edge:'#a85f62'});
+  }
+  if(step==0){
+    const e=explode;
+    g.text([0,88+e*42,0],'coquille',{a:e});g.text([0,4,125],'cônes',{a:e});g.text([0,-64-e*40,0],'membrane',{a:e});
+    g.text([-100,110,0],'extérieur',{a:1-e});g.text([-100,-70,0],'intérieur',{a:1-e});
+  }
+  if(step==1){
+    const y=lerp(150,Y(0,0)+48,seg(u,.02,.3))+seg(u,.85,1)*90;
+    g.ball([0,y+4,0],24,'#8b8f96');g.arrow([0,y+85,0],[0,y+32,0],RED,5);
+    for(let k=0;k<4;k++){const a=k*TAU/4+.4,w=seg(u,.35,.75);if(press>.3){g.arrow([Math.cos(a)*30,Y(0,0)+30,Math.sin(a)*30],[Math.cos(a)*(30+75*w),Y(Math.cos(a)*105*w,Math.sin(a)*105*w)+32,Math.sin(a)*(30+75*w)],GOLD,3)}}
+    g.text([0,-85,0],'la membrane tient');
+  }
+  if(step==2){g.text([0,110,0],'jour '+(1+Math.round(u*50)));g.text([0,-80,0],'attaches affaiblies',{a:weak});}
+  if(step==3){
+    const jab=Math.abs(Math.sin(u*40))*8*(1-brk), y=lerp(-150,-34,peck)+jab+brk*55;
+    g.cone([0,y-46,0],[0,y,0],16,GOLD);g.ball([0,y-56,0],20,'#f1d36b');
+    g.text([0,-125,0],'bec du poussin',{a:1-brk});g.text([0,112,0],'ça cède !',{a:seg(u,.65,.85),size:18});
+  }
+}
+function setStep(s,t){step=s;stepStart=t;document.getElementById('expl').textContent=EXPL[s];
+  document.querySelectorAll('#steps [data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==s))}
+
+/* ---------- 7 applications ---------- */
+const sph=(R,th,ph,c=[0,0,0])=>[c[0]+R*Math.sin(th)*Math.cos(ph),c[1]+R*Math.cos(th),c[2]+R*Math.sin(th)*Math.sin(ph)];
+const floor=(g,y,r=130)=>g.poly([...Array(28)].map((_,i)=>[Math.cos(i/28*TAU)*r,y,Math.sin(i/28*TAU)*r]),'#8a9690',{flat:1,a:.28,z:-600});
+
+function emballage(g,t){
+  const u=(t%9)/9, open=seg(u,.55,.72)-seg(u,.92,1), push=seg(u,.48,.56)-seg(u,.62,.7);
+  floor(g,-70);
+  g.ball([0,-25+open*18+push*6,0],36,'#e2622f');g.line([0,10+open*18,0],[5,24+open*18,0],'#4c7a34',4);
+  for(let k=0;k<6;k++){
+    const a0=k/6*TAU,a1=(k+1)/6*TAU,am=(a0+a1)/2, piv=[Math.cos(am)*80,-60,Math.sin(am)*80], axis=[-Math.sin(am),0,Math.cos(am)], A=open*1.5;
+    const tilt=p=>{const d=sub(p,piv),out=[Math.cos(am),0,Math.sin(am)];const r=d[0]*out[0]+d[2]*out[2],h=d[1],s=d[0]*axis[0]+d[2]*axis[2];
+      const r2=r*Math.cos(A)+h*Math.sin(A),h2=-r*Math.sin(A)+h*Math.cos(A);return add(piv,[out[0]*r2+axis[0]*s,h2,out[2]*r2+axis[2]*s])};
+    g.surf((a,b)=>tilt(sph(80,b*Math.PI/2,lerp(a0,a1,a),[0,-60,0]).map((v,i)=>i==1?-60+(v+60)*1.35:v)),3,5,SHELL,{a:open>.02?1:.82});
+  }
+  if(u<.45)for(let k=0;k<3;k++){const p=cl((u-k*.13)/.16);if(p>0&&p<1){const a=k*2.3+.6,h=p<.5?lerp(150,45,p*2):lerp(45,120,p*2-1),d=p<.5?lerp(120,48,p*2):lerp(48,150,p*2-1);g.ball([Math.cos(a)*d,h,Math.sin(a)*d],11,'#8b8f96')}}
+  g.text([0,115,0],u<.45?'chocs extérieurs : ça tient':'poussée intérieure : ça s\'ouvre');
+}
+function casque(g,t){
+  const u=(t%5)/5, hit=seg(u,.3,.42)-seg(u,.55,.8), wave=cl((u-.4)/.4);
+  const R=(th,ph,r)=>{const d=Math.acos(cl(Math.cos(th-.45)*Math.cos(ph-1.4)+0,-1,1)); return r-hit*14*Math.exp(-d*d*6)*r/100};
+  const cut=ph=>ph; const c=[0,-35,0];
+  const shell=(r,col,a0,a1,o)=>g.surf((a,b)=>{const ph=lerp(a0,a1,a),th=b*1.62;return sph(R(th,ph,r),th,ph,c)},18,9,col,o);
+  shell(100,SHELL,2.2,TAU+.9);
+  shell(74,MEMB,0,TAU);
+  for(let i=0;i<5;i++)for(let j=0;j<12;j++){const th=.25+i*.32,ph=.9+j*(1.3/11)*1;const d=Math.hypot(th-.45,(ph-1.4)*Math.sin(th));
+    const on=wave>0&&Math.abs(d-wave*1.4)<.2;g.line(sph(R(th,ph,96),th,ph,c),sph(R(th,ph,76),th,ph,c),on?GOLD:CONE,on?7:4)}
+  const d=u<.38?lerp(230,112,ease(u/.38)):u<.55?98+seg(u,.42,.55)*14:lerp(112,230,seg(u,.55,.9));
+  g.ball(sph(d,.45,1.4,c),15,'#8b8f96');
+  g.text([0,-98,0],'coque dure · plots · doublure souple');
+}
+function evacuation(g,t){
+  const u=(t%10)/10, inside=u>.45, brk=seg(u,.64,.92), back=u>.96;
+  floor(g,-85);
+  [[[-90,-85],[90,-85]],[[90,-85],[90,85]],[[90,85],[-90,85]],[[-90,85],[-90,-85]]].forEach(([a,b])=>g.line([a[0],a[1],0],[b[0],b[1],0],'#56635e',9,{z:2}));
+  for(let i=0;i<8;i++)for(let j=0;j<8;j++)for(let h=0;h<2;h++){
+    const x=-88+i*22,y=-83+j*20.75,pts=h?[[x,y],[x+22,y],[x+22,y+20.75]]:[[x,y],[x+22,y+20.75],[x,y+20.75]];
+    const cx=(pts[0][0]+pts[1][0]+pts[2][0])/3,cy=(pts[0][1]+pts[1][1]+pts[2][1])/3,k=back?0:brk,n=i*31+j*7+h;
+    const move=[cx*k*.5*rnd(n),cy*k*.3-k*k*110*rnd(n+1),k*(40+150*rnd(n+2))*Math.exp(-(cx*cx+cy*cy)/12000)];
+    g.poly(pts.map((p,m)=>add([p[0],p[1],m*k*8],move)),BLUE,{a:.55,edge:brk>0&&!back?'#eef6ff':null});
+  }
+  if(!inside){const p=(u%.22)/.22,z=p<.5?lerp(220,14,p*2):lerp(14,180,p*2-1);g.ball([20,10+(p>.5?-(p-.5)*80:0),z],14,'#8b8f96');g.text([0,120,0],'dehors : ça rebondit')}
+  else{if(!back){const z=lerp(-190,-12,seg(u,.48,.64))+brk*150;g.ball([0,0,z],17,RED,{a:1-brk})}g.text([0,120,0],'dedans : ça casse')}
+  g.text([110,-70,70],'côté extérieur',{size:11});
+}
+function capsule(g,t){
+  const u=(t%10)/10, weak=seg(u,.1,.6), op=seg(u,.6,.78), end=seg(u,.93,1);
+  const prof=v=>v<.5?{x:-45-Math.cos(v*Math.PI)*45,r:Math.sin(v*Math.PI)*45}:{x:45-Math.cos(v*Math.PI)*45,r:Math.sin(v*Math.PI)*45};
+  for(let half=0;half<2;half++){
+    const dir=half?1:-1, o=op*(1-end);
+    g.surf((a,b)=>{const p=prof(half?.5+a*.5:a*.5),ph=b*TAU;const x=(a==0&&half)?0:(a==1&&!half)?0:p.x;const r=((half&&a==0)||(!half&&a==1))?45:p.r;
+      return[x+dir*o*70,Math.cos(ph)*r-o*o*20,Math.sin(ph)*r]},8,16,half?SHELL:CONE,{a:.9-weak*.25});
+  }
+  for(let k=0;k<16;k++){const a=k/16*TAU;if(op<.1){g.line([0,Math.cos(a)*47,Math.sin(a)*47],[0,Math.cos(a+TAU/16)*47,Math.sin(a+TAU/16)*47],rnd(k)<weak?RED:'#ffffff',rnd(k)<weak?2:4,{z:1})}}
+  for(let k=0;k<34;k++){const s=1+op*2.6;g.ball([(rnd(k)-.5)*100*s,(rnd(k+50)-.5)*55*s+Math.sin(t*3+k)*3,(rnd(k+90)-.5)*55*s],6,k%3?'#d65a8a':GOLD,{a:1-end})}
+  g.text([0,105,0],u<.6?'liaisons affaiblies : '+Math.round(weak*100)+' %':'contenu libéré');
+}
+function dome(g,t){
+  floor(g,-70);
+  const R=105,c=[0,-70,0];
+  g.surf((a,b)=>sph(R,b*Math.PI/2,a*TAU,c),20,7,SHELL,{a:.62,edge:'#cfe3dc'});
+  for(let k=0;k<10;k++){const ph=k/10*TAU;for(let n=0;n<3;n++){const p=(t*.35+n/3)%1;g.ball(sph(R+4,p*Math.PI/2,ph,c),5-p*1.5,GOLD,{z:6})}
+    g.arrow(sph(R,Math.PI/2,ph,c),sph(R+26,Math.PI/2,ph,c).map((v,i)=>i==1?-70:v),GOLD,3)}
+  const b=Math.sin(t*2.5)*5;g.arrow([0,115+b,0],[0,45+b,0],RED,6);
+  g.text([0,128,0],'charge');g.text([0,-122,0],'répartie jusqu\'au sol');
+}
+function eco(g,t){
+  const u=(t%12)/12, join=seg(u,.05,.4), gone=seg(u,.65,.92), back=seg(u,.95,1);
+  floor(g,-75);
+  const k=gone*(1-back);
+  for(let i=0;i<5;i++)for(let j=0;j<5;j++)for(let l=0;l<2;l++){
+    const n=i*25+j*3+l*101, goal=[-60+i*30,l*30-15,-60+j*30], start=[(rnd(n)-.5)*260,(rnd(n+1)-.2)*170,(rnd(n+2)-.5)*260];
+    let p=goal.map((v,m)=>lerp(start[m],v,join));
+    p=[p[0]+k*(rnd(n+3)-.5)*60,lerp(p[1],-72,cl(k*1.6-rnd(n+4)*.6)),p[2]+k*(rnd(n+5)-.5)*60];
+    g.ball(p,11-k*5,CONE,{a:1-k*.3});
+  }
+  for(let f=0;f<10;f++){const h=-20+f%2*40, z=-60+(f%5)*30;let prev;
+    for(let s=0;s<=10;s++){const q=f<5?[-72+s*14.4,h+Math.sin(s*1.3+t*2+f)*7,z+15]:[z+15,h+Math.sin(s*1.3+t*2+f)*7,-72+s*14.4];
+      if(prev)g.line(prev,q,MEMB,3.5,{a:join*(1-k)});prev=q}}
+  if(k>.5)for(let s=0;s<4;s++){const x=-60+s*40,h=-72+seg(k,.5,1)*(30+s%2*14);g.line([x,-74,30],[x,h,30],'#4c8a3c',3);g.ball([x+5,h,30],6,'#6fb04f')}
+  g.text([0,105,0],u<.4?'assemblage':u<.65?'composite solide':'décomposition');
+}
+function elevage(g,t){
+  const u=(t%8)/8, cr=seg(u,.2,.5), lift=seg(u,.55,.75)-seg(u,.92,1);
+  floor(g,-85,150);
+  const egg=(cx,a,b)=>{const th=b*Math.PI,ph=a*TAU,s=Math.sin(th),y=Math.cos(th);return[cx+s*Math.cos(ph)*(52-y*7),y*72-10,s*Math.sin(ph)*(52-y*7)]};
+  const edge=a=>.34+(Math.floor(a*20+.001)%2?.05:-.015);
+  g.surf((a,b)=>egg(0,a,lerp(edge(a),1,b)),20,9,'#d9b187');
+  const cap=p=>{const A=lift*.9,x=p[0]+50,y=p[1]-25;return[-50+x*Math.cos(A)-y*Math.sin(A),25+x*Math.sin(A)+y*Math.cos(A)+lift*22,p[2]]};
+  g.surf((a,b)=>cap(egg(0,a,b*edge(a))),20,4,'#d9b187');
+  if(cr>0&&lift<.05)for(let k=0;k<20*cr;k++)g.line(egg(0,k/20,edge(k/20)),egg(0,(k+1)/20,edge((k+1)/20)),'#5a3b22',2,{z:8});
+  if(lift>.05){const y=-5+lift*34+Math.sin(t*9)*3;g.ball([0,y,0],30,'#f5d45a',{z:-2});g.ball([-11,y+9,26],4,'#222',{z:3});g.ball([11,y+9,26],4,'#222',{z:3});g.cone([0,y-4,32],[0,y-6,50],7,GOLD)}
+  g.text([0,115,0],u<.2?'mesurer la résistance':u<.55?'suivre la fissuration':'éclosion');
+  g.line([80,-80,0],[80,60,0],'#56635e',5);const f=u<.2?u*5*.6:.6+cr*.4;g.line([80,-80,0],[80,-80+140*f*(1-lift),0],f>.8?RED:'#4c9a6a',9,{z:2});g.text([95,78,0],'contrainte',{size:11});
+}
+
+/* ---------- boucle ---------- */
+const SC={meca:[meca,.55,.17,1.05],emballage:[emballage,.4,.32,1],casque:[casque,-.15,.28,1.05],evacuation:[evacuation,.75,.22,.95],capsule:[capsule,.35,.3,1.15],dome:[dome,.3,.38,1],eco:[eco,.6,.4,.95],elevage:[elevage,.15,.18,1]};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const views=[...document.querySelectorAll('.stage')].map(el=>{
+  const name=el.dataset.scene,[fn,yaw,pitch,zoom]=SC[name];
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 400 300');svg.setAttribute('role','img');svg.setAttribute('aria-label','Animation 3D : '+name);
+  const btn=document.createElement('button');el.append(svg,btn);
+  const v={name,fn,svg,zoom,yaw0:yaw,yaw,pitch,drag:0,sway:0,time:reduce?3:0,play:!reduce,vis:true,dirty:true};
+  const label=()=>btn.textContent=v.play?'Pause':'Lecture';label();
+  btn.onclick=()=>{v.play=!v.play;label()};
+  let last;
+  svg.onpointerdown=e=>{last=[e.clientX,e.clientY];svg.setPointerCapture(e.pointerId)};
+  svg.onpointermove=e=>{if(!last)return;v.drag+=(e.clientX-last[0])*.01;v.pitch=cl(v.pitch+(e.clientY-last[1])*.008,-.7,1.3);last=[e.clientX,e.clientY];v.dirty=true};
+  svg.onpointerup=svg.onpointercancel=()=>last=null;
+  new IntersectionObserver(es=>{v.vis=es[0].isIntersecting;v.dirty=true}).observe(el);
+  return v;
+});
+const mv=views[0];
+setStep(0,0);
+if(reduce){autoPlay=false;document.getElementById('auto').setAttribute('aria-pressed',false)}
+document.querySelectorAll('#steps [data-s]').forEach(b=>b.onclick=()=>{autoPlay=false;document.getElementById('auto').setAttribute('aria-pressed',false);
+  setStep(+b.dataset.s,mv.time);if(!mv.play){mv.time+=DUR[step]*.7}mv.dirty=true});
+document.getElementById('auto').onclick=e=>{autoPlay=!autoPlay;e.target.setAttribute('aria-pressed',autoPlay);if(autoPlay){setStep(step,mv.time);if(!mv.play)mv.svg.nextSibling.click()}};
+let prev=0,acc=0;
+function frame(now){
+  const dt=Math.min(.1,(now-prev)/1000);prev=now;acc+=dt;
+  if(acc>=1/32){for(const v of views){
+    if(v.play&&v.vis){v.time+=acc;v.sway+=acc;v.dirty=true}
+    if(v.dirty&&v.vis){v.yaw=v.yaw0+v.drag+Math.sin(v.sway*.35)*.35;const g=engine();v.fn(g,v.time);v.svg.innerHTML=render(v,g.items);v.dirty=false}
+  }acc=0}
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__views=views;window.__setStep=setStep;
+})();
+</script>
+</main>
+</body>
+</html>
