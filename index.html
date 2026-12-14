@@ -1,5 +1,6 @@
 <title>CultureGSite</title>
 <script src="https://mikhub-dev.github.io/RoutineSite/famzak-verrou.js?v=3" onerror="document.documentElement.hidden=true"></script>
+<script src="https://mikhub-dev.github.io/RoutineSite/famzak-recherche.js?v=1" defer></script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4261,6 +4262,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
       });
     }
     liste.innerHTML = html; liste.hidden = false; q.setAttribute('aria-expanded', 'true');
+    /* recherche commune FamZakSites : les autres sites, à la suite (famzak-recherche.js, servi par RoutineSite) */
+    if (window.FamZakRecherche) window.FamZakRecherche.completer(liste, q.value);
   }
   function fermer(){ liste.hidden = true; liste.innerHTML = ''; courant = []; actif = -1; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); }
   function marquer(i){
