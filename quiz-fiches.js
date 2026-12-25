@@ -403,6 +403,63 @@
 ]
 },
 {
+"id": "sante-memoire",
+"fiche": "sante-memoire",
+"titre": "Quiz : la mémoire",
+"questions": [
+{
+"q": "Quelle mémoire permet de pédaler sans réfléchir ?",
+"o": [
+"La mémoire procédurale",
+"La mémoire sémantique",
+"La mémoire de travail"
+],
+"a": 0,
+"e": "C'est la mémoire des automatismes."
+},
+{
+"q": "Quelle structure du cerveau joue un rôle clé dans le stockage ?",
+"o": [
+"Le cervelet",
+"L'hippocampe",
+"La moelle épinière"
+],
+"a": 1,
+"e": "Son atrophie, dans la maladie d'Alzheimer, empêche de stocker les informations nouvelles."
+},
+{
+"q": "Quelle situation est la plus préoccupante ?",
+"o": [
+"Chercher ses clés de temps en temps",
+"Avoir le nom d'un acteur sur le bout de la langue",
+"Oublier un événement familial marquant"
+],
+"a": 2,
+"e": "On a forcément prêté attention à un tel événement."
+},
+{
+"q": "Qu'est-ce qui renforce la « réserve cognitive » ?",
+"o": [
+"Apprendre et varier les activités toute sa vie",
+"Répéter toujours les mêmes gestes",
+"Prendre des somnifères"
+],
+"a": 0,
+"e": "Les connexions entre neurones deviennent plus nombreuses."
+},
+{
+"q": "En cas de doute, par qui commencer ?",
+"o": [
+"Le CMRR directement",
+"Le médecin traitant",
+"Personne, il faut attendre"
+],
+"a": 1,
+"e": "Il fait un premier point et oriente si nécessaire."
+}
+]
+},
+{
 "id": "physique-interrupteur",
 "fiche": "physique-interrupteur",
 "titre": "Quiz : quand on allume la lumière",

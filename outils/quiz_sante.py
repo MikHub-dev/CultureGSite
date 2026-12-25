@@ -49,4 +49,11 @@ QUIZ = [
  ("Quelle farine pour une brioche ?", ["T45", "T110", "T150"], 0, "La T45, très blanche, sert à la pâtisserie."),
  ("Quelle farine la plupart des artisans utilisent-ils pour la baguette tradition ?", ["T45", "T65", "T150"], 1, "Parfois un mélange de T55 et T65."),
 ]),
+ ('sante-memoire', 'Quiz : la mémoire', [
+  ('Quelle mémoire permet de pédaler sans réfléchir ?', ['La mémoire procédurale', 'La mémoire sémantique', 'La mémoire de travail'], 0, "C'est la mémoire des automatismes."),
+  ('Quelle structure du cerveau joue un rôle clé dans le stockage ?', ['Le cervelet', "L'hippocampe", 'La moelle épinière'], 1, "Son atrophie, dans la maladie d'Alzheimer, empêche de stocker les informations nouvelles."),
+  ('Quelle situation est la plus préoccupante ?', ['Chercher ses clés de temps en temps', "Avoir le nom d'un acteur sur le bout de la langue", 'Oublier un événement familial marquant'], 2, 'On a forcément prêté attention à un tel événement.'),
+  ("Qu'est-ce qui renforce la « réserve cognitive » ?", ['Apprendre et varier les activités toute sa vie', 'Répéter toujours les mêmes gestes', 'Prendre des somnifères'], 0, 'Les connexions entre neurones deviennent plus nombreuses.'),
+  ('En cas de doute, par qui commencer ?', ['Le CMRR directement', 'Le médecin traitant', 'Personne, il faut attendre'], 1, 'Il fait un premier point et oriente si nécessaire.'),
+ ]),
 ]
