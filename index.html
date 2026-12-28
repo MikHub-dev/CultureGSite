@@ -259,7 +259,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <!-- ======================= ACCUEIL ======================= -->
 <section class="view" id="v-accueil">
   <div class="themes-entete">
-    <h1 class="themes-titre">Neuf thèmes, <em>150</em> fiches de lecture</h1>
+    <h1 class="themes-titre">Neuf thèmes, <em>151</em> fiches de lecture</h1>
   </div>
 
   <div class="grid">
@@ -302,7 +302,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
       <svg class="art3d" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" data-3d="maths" aria-hidden="true" focusable="false"></svg>
       <div class="vhead"><span class="ico"><svg aria-hidden="true"><use href="#i-maths"/></svg></span><h3><a href="#maths">Mathématiques</a></h3></div>
       <a class="cover" href="#maths" tabindex="-1" aria-hidden="true"></a>
-      <span class="count">40 fiches</span>
+      <span class="count">41 fiches</span>
     </article>
 
     <article class="vig theme t-etudes" data-3d-zone>
@@ -2044,6 +2044,71 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
       <li><b>Encadré de navigation</b>. Il recense les définitions (jeu bayésien, jeu coopératif, jeu séquentiel…), les équilibres (Nash, parfait en sous-jeux, corrélé, Shapley, optimum de Pareto), les stratégies (pure, mixte, dominance), les jeux classiques (dilemme du prisonnier, chasse au cerf, jeu de l'ultimatum, problème de Monty Hall…), les théorèmes (minimax, folk theorem, impossibilité d'Arrow) et une liste de personnalités.</li>
     </ul>
     <p class="src">Lien : <a href="https://fr.wikipedia.org/wiki/Th%C3%A9orie_des_jeux#Bibliographie" target="_blank" rel="noopener">fr.wikipedia.org/wiki/Théorie_des_jeux#Bibliographie</a></p>
+  </article>
+
+  <article class="fiche" id="maths-theorie-de-la-decision">
+    <div class="badges"><span class="b">Texte</span><span class="b b-lu">Repris en entier</span></div>
+    <h3>La théorie de la décision</h3>
+    <p class="meta">Texte de synthèse fourni pour le site, sans source citée · français</p>
+    <p>La théorie de la décision est un cadre formel qui étudie comment un agent rationnel choisit entre plusieurs actions sous incertitude. Elle apparaît à la fois comme un socle mathématique commun, un outil de reconstruction conceptuelle pour la règle de Born (<span style='white-space:nowrap'>P = |ψ|²</span>) et un carrefour majeur en philosophie de la physique.</p>
+    <figure class="fig schema"><svg viewBox="0 0 480 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-decision" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" style="width:100%;height:auto;max-width:480px"><title id="t-decision">Un choix sous incertitude : prendre ou laisser le parapluie</title><desc>Prendre le parapluie a une espérance d'utilité de 6,6, le laisser une espérance de 7. Avec 30 % de risque de pluie, l'agent rationnel le laisse.</desc><rect width="480" height="286" fill="#fff"/><text x="240" y="22" text-anchor="middle" font-size="14" fill="#111" font-weight="700">Prendre ou laisser le parapluie ? (30 % de risque de pluie)</text><text x="62" y="40" text-anchor="middle" font-size="11" fill="#555" font-weight="400">choix</text><text x="258" y="40" text-anchor="middle" font-size="11" fill="#555" font-weight="400">ce qui peut arriver</text><text x="420" y="40" text-anchor="middle" font-size="11" fill="#555" font-weight="400">espérance d'utilité</text><line x1="66" y1="150" x2="122" y2="92" stroke="#ffd24a" stroke-width="3"/><line x1="196" y1="92" x2="232" y2="66" stroke="#333" stroke-width="2"/><line x1="196" y1="92" x2="232" y2="118" stroke="#333" stroke-width="2"/><rect x="112" y="74" width="86" height="36" rx="8" fill="#ffd24a" stroke="#333"/><text x="155" y="97" text-anchor="middle" font-size="13" fill="#111" font-weight="700">Prendre</text><text x="238" y="70" text-anchor="start" font-size="12" fill="#111" font-weight="400">pluie 30 % : utilité 8</text><text x="238" y="123" text-anchor="start" font-size="12" fill="#111" font-weight="400">sec 70 % : utilité 6</text><rect x="374" y="70" width="92" height="44" rx="8" fill="#f2f2f2" stroke="#333" stroke-width="1"/><text x="420" y="99" text-anchor="middle" font-size="19" fill="#111" font-weight="700">6,6</text><text x="289" y="146" text-anchor="middle" font-size="12" fill="#555" font-weight="400">0,3 × 8 + 0,7 × 6 = 6,6</text><line x1="66" y1="150" x2="122" y2="198" stroke="#b9d4ff" stroke-width="3"/><line x1="196" y1="198" x2="232" y2="172" stroke="#333" stroke-width="2"/><line x1="196" y1="198" x2="232" y2="224" stroke="#333" stroke-width="2"/><rect x="112" y="180" width="86" height="36" rx="8" fill="#b9d4ff" stroke="#333"/><text x="155" y="203" text-anchor="middle" font-size="13" fill="#111" font-weight="700">Laisser</text><text x="238" y="176" text-anchor="start" font-size="12" fill="#111" font-weight="400">pluie 30 % : utilité 0</text><text x="238" y="229" text-anchor="start" font-size="12" fill="#111" font-weight="400">sec 70 % : utilité 10</text><rect x="374" y="176" width="92" height="44" rx="8" fill="#d8f3e3" stroke="#333" stroke-width="2.5"/><text x="420" y="205" text-anchor="middle" font-size="19" fill="#111" font-weight="700">7</text><text x="289" y="252" text-anchor="middle" font-size="12" fill="#555" font-weight="400">0,3 × 0 + 0,7 × 10 = 7</text><circle cx="52" cy="150" r="16" fill="#ffd6dc" stroke="#333"/><text x="52" y="155" text-anchor="middle" font-size="16" fill="#111" font-weight="700">?</text><text x="240" y="277" text-anchor="middle" font-size="13" fill="#111" font-weight="700">7 est plus grand que 6,6 : l'agent rationnel laisse le parapluie.</text></svg>
+      <figcaption>Imagine un promeneur qui note chaque situation de 0 à 10. Avec 50 % de risque de pluie, le calcul s'inverse : prendre vaut 7, laisser vaut 5. Exemple et schéma réalisés pour le site.</figcaption></figure>
+    <h4>1. Le noyau : agent rationnel et espérance d'utilité</h4>
+    <ul>
+      <li><b>Définition de l'agent</b>. Un agent est une entité capable d'observer une situation, d'avoir des objectifs (ou préférences) cohérents et de choisir une action pour les maximiser.</li>
+      <li><b>Principe</b>. On associe une utilité u(r) à chaque issue r, puis on évalue une action par son espérance, sous des axiomes de cohérence : complétude, transitivité, continuité, indépendance.</li>
+    </ul>
+    <p class="formula">E[u] = Σ<sub>i</sub> p<sub>i</sub> × u(r<sub>i</sub>)</p>
+    <ul>
+      <li><b>Portée</b>. Elle sert de pont entre préférences, probabilités subjectives et choix, sans se réduire à une simple valeur monétaire.</li>
+      <li><b>Absence d'arbitrage</b>. Des probabilités incohérentes exposeraient l'agent à une série de paris où il perd à coup sûr : c'est l'argument du <i>Dutch book</i>.</li>
+    </ul>
+    <h4>2. Exemples d'agents selon le domaine</h4>
+    <p><b>En économie et en SES</b></p>
+    <ul>
+      <li>Un consommateur qui répartit son budget entre logement, nourriture et loisirs pour maximiser sa satisfaction.</li>
+      <li>Une entreprise qui décide d'investir dans une usine ou de lancer un produit pour maximiser son profit espéré.</li>
+      <li>Une banque centrale ou un État qui ajuste un taux d'intérêt ou une politique fiscale selon des objectifs macroéconomiques (inflation, emploi).</li>
+    </ul>
+    <p><b>En informatique et en intelligence artificielle</b></p>
+    <ul>
+      <li>Un programme d'échecs ou de go qui évalue les coups possibles et choisit celui qui maximise sa probabilité de gagner.</li>
+      <li>Une voiture autonome qui décide de freiner ou de dévier en temps réel pour minimiser le risque de collision.</li>
+      <li>Un algorithme de trading qui achète ou vend un actif en fonction du couple rendement / risque.</li>
+    </ul>
+    <p><b>En biologie et en théorie de l'évolution</b></p>
+    <ul>
+      <li>Un organisme ou un gène (au sens modélisé) : la sélection naturelle agit comme si l'animal optimisait ses chances de survie et de reproduction. Par exemple, un oiseau « choisit » la taille d'un ver, ou la durée de sa recherche de nourriture selon le temps de trajet.</li>
+    </ul>
+    <p><b>En philosophie et en physique quantique</b></p>
+    <ul>
+      <li>Un expérimentateur (Alice ou Bob) dans un laboratoire, ou un observateur dans le Multivers d'Everett qui place un pari avant de se ramifier.</li>
+      <li>Un « parieur idéal » (agent bayésien) utilisé dans les démonstrations, comme le <i>Dutch book</i> ou le QBism : c'est souvent une abstraction mathématique, pas un humain réel avec des biais émotionnels.</li>
+    </ul>
+    <h4>3. Le lien avec la règle de Born et le Multivers</h4>
+    <ul>
+      <li><b>La règle de Born à l'origine</b>. Postulat formulé par Max Born en juin-juillet 1926 et vérifié depuis par l'expérience. Le carré a été ajouté dans une note, à la correction des épreuves ; Pauli a ensuite étendu la règle à la densité de probabilité de position. Cette règle conserve les interférences, car on additionne les amplitudes avant d'élever au carré : <span style='white-space:nowrap'>|ψ<sub>1</sub> + ψ<sub>2</sub>|²</span>.</li>
+      <li><b>Dans le Multivers d'Everett</b>. Comme toutes les branches admissibles se réalisent, la question devient : comment parier rationnellement avant la ramification ?</li>
+      <li><b>Le programme Deutsch-Wallace</b>. Il tente de faire émerger les poids <span style='white-space:nowrap'>|ψ|²</span> comme un théorème de rationalité décisionnelle.</li>
+      <li><b>Les limites débattues</b>. Soupçons de circularité ou de choix d'axiomes déjà orientés vers la norme quadratique, difficultés liées à l'identité personnelle lors de la fission des branches, et concurrence d'autres pistes (symétrie ou envariance, théorème de Gleason, décohérence).</li>
+    </ul>
+    <h4>4. En philosophie de la physique</h4>
+    <ul>
+      <li><b>Fondements d'Everett (Deutsch, Wallace, Saunders)</b>. Les philosophes de la physique examinent si la rationalité décisionnelle permet vraiment de dériver <span style='white-space:nowrap'>P = |ψ|²</span>, ou si elle repose sur des hypothèses cachées (circularité, statut des branches).</li>
+      <li><b>Interprétations épistémiques, centrées sur l'agent</b>. En QBism (ou dans certaines lectures néo-pragmatistes), la probabilité n'est pas une propriété brute de la nature mais un guide d'action cohérent pour un agent. La philosophie y débat du risque d'instrumentalisme ou d'anti-réalisme.</li>
+      <li><b>Identité personnelle et fission</b>. L'idée d'un sujet qui se « ramifie » en plusieurs continuations prolonge un classique de la philosophie analytique (Parfit, Lewis) sur la persistance du soi.</li>
+    </ul>
+    <h4>5. Trois disciplines, trois usages</h4>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Discipline</th><th>Niveau et contexte</th><th>Ce qu'on en fait</th></tr></thead>
+      <tbody>
+        <tr><td>SES, économie</td><td>Intuitif au lycée ; formel en licence, prépa ECG, écoles</td><td>Modéliser risque, arbitrage, utilité, incitations et stratégies</td></tr>
+        <tr><td>Physique quantique</td><td>Hors tronc standard (règle de Born postulée) ; recherche sur les fondements</td><td>Tester si <span style='white-space:nowrap'>P = |ψ|²</span> peut être justifié sans postulat brut (Multivers, QBism)</td></tr>
+        <tr><td>Philosophie</td><td>Surtout dans le supérieur (épistémologie, logique, PPE, philosophie des sciences)</td><td>Examiner la légitimité des normes, la cohérence des croyances (<i>Dutch book</i>), l'éthique et le soi</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note"><b>En une phrase.</b> C'est la grammaire du choix rationnel sous incertitude : un outil de calcul en économie, un critère normatif et un terrain d'analyse métaphysique en philosophie, et une tentative (encore disputée) de fonder la règle de Born dans le Multivers.</p>
+    <p class="note"><b>Voir aussi.</b> <a href="#maths-jeux">La théorie des jeux</a>, quand le résultat dépend aussi des choix des autres.</p>
   </article>
 
   <article class="fiche" id="maths-fractale-deterministe">
