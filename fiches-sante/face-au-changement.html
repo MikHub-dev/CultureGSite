@@ -30,6 +30,8 @@ h1,h2,h3,.ph{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;li
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
 .mini{display:block;width:100%;max-width:344px;height:auto}
+/* affichage réduit de 25 % sur ordinateur ; taille normale sur téléphone, pour rester lisible */
+@media(min-width:901px){.nav,main{zoom:.75}.phases{margin-top:-2px}}
 @media(max-width:900px){
 :root{--m:20px}
 .graphe{overflow-x:auto}.graphe svg{min-width:760px}
