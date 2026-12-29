@@ -259,7 +259,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <!-- ======================= ACCUEIL ======================= -->
 <section class="view" id="v-accueil">
   <div class="themes-entete">
-    <h1 class="themes-titre">Neuf thèmes, <em>151</em> fiches de lecture</h1>
+    <h1 class="themes-titre">Neuf thèmes, <em>153</em> fiches de lecture</h1>
   </div>
 
   <div class="grid">
@@ -274,7 +274,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
       <svg class="art3d" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" data-3d="geopolitique" aria-hidden="true" focusable="false"></svg>
       <div class="vhead"><span class="ico"><svg aria-hidden="true"><use href="#i-geopolitique"/></svg></span><h3><a href="#geopolitique">Politique et Géopolitique</a></h3></div>
       <a class="cover" href="#geopolitique" tabindex="-1" aria-hidden="true"></a>
-      <span class="count">8 fiches</span>
+      <span class="count">9 fiches</span>
     </article>
 
     <article class="vig theme t-economie" data-3d-zone>
@@ -476,6 +476,25 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     <h2>Politique et Géopolitique</h2>
   </div>
   <div class="col">
+
+  <!-- GéoDico : toujours en tête du thème. L'attribut data-epingle la remonte à la première place, même si d'autres fiches sont ajoutées au-dessus. -->
+  <article class="fiche" id="geopolitique-geo-dico" data-epingle style="border-color:var(--tc)">
+    <div class="badges"><span class="b">Collège et lycée</span><span class="b">Brevet et bac</span><span class="b">Site gratuit</span></div>
+    <h3>GéoDico : le dictionnaire de géopolitique pour collégiens et lycéens</h3>
+    <p class="src">Lien : <a href="https://geo-dico.com/" target="_blank" rel="noopener">geo-dico.com</a></p>
+    <p>Un dictionnaire en ligne pour comprendre l'actualité internationale et préparer le brevet ou le bac. Près de soixante notions y sont expliquées (OTAN, ZEE, BRICS, soft power, mondialisation…), rangées en six familles : acteurs, pouvoirs et influence, espaces et territoires, économie mondiale, régimes politiques, conflits et sécurité.</p>
+    <p>Chaque notion suit le même plan : une définition en une phrase, une explication avec carte ou schéma, un exemple d'actualité, les notions liées et trois points à retenir. Un badge 🎯 signale celles qui peuvent tomber au brevet ou au bac.</p>
+    <h4>Par où commencer</h4>
+    <ul>
+      <li><a href="https://geo-dico.com/parcours/introduction/" target="_blank" rel="noopener"><b>Parcours débutant</b></a> : 8 modules, environ une heure, de « Qu'est-ce que la géopolitique ? » aux grands défis de demain.</li>
+      <li><a href="https://geo-dico.com/index-az/" target="_blank" rel="noopener"><b>Index A–Z</b></a> et <a href="https://geo-dico.com/glossaire/" target="_blank" rel="noopener"><b>glossaire</b></a> : pour retrouver vite un mot entendu aux informations ou en cours.</li>
+      <li><a href="https://geo-dico.com/brevet/" target="_blank" rel="noopener"><b>Réviser le brevet</b></a> : le programme d'histoire de 3<sup>e</sup> en 3 thèmes et 11 chapitres, avec 94 dates à cocher et des fiches à imprimer.</li>
+      <li><a href="https://geo-dico.com/cartes/" target="_blank" rel="noopener"><b>Cartes interactives</b></a>, <a href="https://geo-dico.com/globe/" target="_blank" rel="noopener"><b>globe 3D</b></a> et <a href="https://geo-dico.com/frise/" target="_blank" rel="noopener"><b>frise chronologique</b></a> : pour situer les notions dans l'espace et dans le temps.</li>
+      <li><a href="https://geo-dico.com/quiz/" target="_blank" rel="noopener"><b>Quiz</b></a> et <a href="https://geo-dico.com/flashcards/" target="_blank" rel="noopener"><b>flashcards</b></a> : pour vérifier ce qu'on a retenu, sans créer de compte.</li>
+    </ul>
+    <p class="note"><b>Précautions.</b> Le site ne nomme pas ses auteurs dans sa page de présentation. Il indique ses sources de données (ONU, FMI, Banque mondiale, SIPRI, RSF…) sur sa page <a href="https://geo-dico.com/credits/" target="_blank" rel="noopener">Crédits et sources</a>. Pour un exposé, croiser avec le manuel ou une autre source.</p>
+    <p class="meta">geo-dico.com · site web en français · accueil et pages principales consultés le 29 décembre 2026 · contenu mis à jour par le site, les nombres peuvent changer</p>
+  </article>
 
   <article class="fiche" id="geopolitique-aron">
     <div class="badges"><span class="b">YouTube</span><span class="b">Parcours animé</span><span class="b b-lu">Lu en entier</span></div>
@@ -4320,7 +4339,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 
   <footer class="foot" id="pied">
     <span>CultureGSite · fiches rédigées d'après les documents du dépôt du projet</span>
-    <span>Mis à jour le 27 décembre 2026</span>
+    <span>Mis à jour le 29 décembre 2026</span>
   </footer>
 </div>
 
@@ -4328,6 +4347,11 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 (function(){
   var root = document.documentElement;
   var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+  /* fiche épinglée (data-epingle) : toujours la première de son thème, donc aussi du sommaire */
+  document.querySelectorAll('.view .col > .fiche[data-epingle]').forEach(function(f){
+    var premiere = f.parentNode.querySelector('.fiche');
+    if (premiere !== f) f.parentNode.insertBefore(f, premiere);
+  });
   document.querySelectorAll('.view .col').forEach(function(col){
     var fs = col.querySelectorAll('.fiche');
     if (!fs.length || col.hasAttribute('data-no-toc')) return;

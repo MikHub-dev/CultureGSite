@@ -12,6 +12,7 @@ Site de culture générale : 9 vignettes thématiques (santé, géopolitique, é
 - `fiches-physique/` : `coquille-oeuf.html`, page autonome (animations SVG en 3D) sur la coquille d'œuf solide mais cassable, ouverte directement depuis le sommaire du thème « Physique et sciences » (attribut `data-toc-href` de la fiche). `ciel-bleu.html`, parcours animé en 13 scènes « Pourquoi le ciel est bleu », ouvert de la même façon : un seul SVG interactif (`images/ciel-bleu.svg`, boutons, numéros et flèches du clavier) affiché avec la feuille `fiches-geopolitique/frise.css`.
 - `fiches-economie/` : `candidat-ideal.html`, l'image « Entreprise : l'évolution du candidat idéal » et les arguments par âge, ouverte depuis le sommaire du thème « Économie et finance ».
 - `fiches-sante/` : `face-au-changement.html`, la courbe du changement (résister, traverser, reconstruire) et trois exemples (bombe atomique, micro-ondes, IA). Page autonome, ouverte depuis le sommaire du thème « Santé et alimentation » (attribut `data-toc-href`).
+- Fiche épinglée : l'attribut `data-epingle` sur un `article.fiche` de `index.html` la place toujours en première position de son thème et du sommaire. Utilisé par la fiche GéoDico (`geopolitique-geo-dico`).
 - `images/` : illustrations des fiches (SVG réalisés pour le site).
 
 ## Utilisation
