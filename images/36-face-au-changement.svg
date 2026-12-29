@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#1E1B2E">
+<rect width="100" height="300" fill="#ECECF1"/><rect x="100" width="113" height="300" fill="#FBE3D9"/><rect x="213" width="187" height="300" fill="#D5F0E7"/>
+<text x="10" y="28">Résister</text><text x="110" y="28">Traverser</text><text x="223" y="28">Reconstruire</text>
+<path d="M10 45V280H390" fill="none" stroke="#1E1B2E" stroke-width="1.5"/>
+<g transform="translate(0 60) scale(.36 .6)"><path d="M24 160H1088" stroke="#6B677F" stroke-width="1.5" stroke-dasharray="4 4" fill="none" vector-effect="non-scaling-stroke"/><path d="M60 160C108 131 155 90 210 90C277 90 312 143 345 189C389 250 442 310 510 310C578 310 636 257 675 211C727 149 772 131 830 102C897 69 973 38 1050 33" fill="none" stroke="#5B4FC7" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g>
+<text x="184" y="268" text-anchor="middle">Dépression</text><text x="390" y="122" text-anchor="end">Intégration</text>
+</svg>
