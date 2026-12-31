@@ -15,6 +15,13 @@ Site de culture générale : 9 vignettes thématiques (santé, géopolitique, é
 - Fiches épinglées : l'attribut `data-epingle="1"`, `"2"`… sur un `article.fiche` de `index.html` le place toujours en tête de son thème et du sommaire, dans l'ordre des numéros. Utilisé par GéoDico (`geopolitique-geo-dico`, 1) et Légendes Cartographie (`geopolitique-legendes-cartographie`, 2).
 - `images/` : illustrations des fiches (SVG réalisés pour le site).
 
+## Une fiche à la fois
+
+- Aucune page n'affiche plusieurs fiches à la suite. Dans `index.html`, la page d'un thème (`#economie`) ne montre que la liste ; `#economie-banqueroute` montre cette fiche seule. Une nouvelle fiche se rédige toujours comme un `article.fiche` avec un `id` dans la section de son thème : la liste et l'affichage seul sont automatiques.
+- Les liens vers une fiche (listes, renvois entre fiches, résultats de recherche) s'ouvrent dans un nouvel onglet.
+- `fiche-seule.js` fait la même chose pour les cours de `fiches-ses/` et `fiches-informatique/` : `ses-economie.html` donne la liste, `ses-economie.html#f4` la fiche seule. À l'impression, la liste donne le cours entier.
+- Une fiche vidéo de `fiches-geopolitique/` (synthèse, étapes, précautions, quiz) est une seule fiche : elle reste sur une page.
+
 ## Utilisation
 
 Ouvrir `index.html` dans un navigateur, ou publier le dépôt avec GitHub Pages (branche `main`, dossier racine).

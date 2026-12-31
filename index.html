@@ -149,6 +149,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .toc .def{margin-left:.7rem;font:400 .95rem/1.45 var(--f-serif);color:var(--texte)}
 
 .fiche{margin-top:16px;padding:24px 26px;display:grid;gap:12px;border:1px solid var(--trait);border-radius:12px;background:var(--verre);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);scroll-margin-top:calc(var(--entete-h) + 14px)}
+/* une seule fiche à la fois : la page d'un thème ne montre que la liste, chaque fiche s'ouvre seule dans son onglet (voir show()) */
+.view .fiche{display:none}
+.view .fiche.seule{display:grid;scroll-margin-top:calc(var(--entete-h) + 100px)} /* laisse voir le lien de retour */
+.view.une-fiche .thead,.view.une-fiche .toc{display:none}
 .fiche h3{margin:0;font:500 1.55rem/1.2 var(--f-ui);color:var(--texte);text-wrap:balance}
 .fiche p,.fiche li{font-family:var(--f-serif);font-size:1.05rem;line-height:1.6}
 .fiche p{margin:0;max-width:none}
@@ -4361,7 +4365,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 
   <footer class="foot" id="pied">
     <span>CultureGSite · fiches rédigées d'après les documents du dépôt du projet</span>
-    <span>Mis à jour le 29 décembre 2026</span>
+    <span>Mis à jour le 31 décembre 2026</span>
   </footer>
 </div>
 
@@ -4380,12 +4384,14 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   });
   document.querySelectorAll('.view .col').forEach(function(col){
     var fs = col.querySelectorAll('.fiche');
-    if (!fs.length || col.hasAttribute('data-no-toc')) return;
-    var nav = document.createElement('nav'); nav.className = 'toc'; nav.setAttribute('aria-label','Fiches de ce thème');
-    var h = document.createElement('h3'); h.textContent = 'Fiches de ce thème'; nav.appendChild(h);
+    if (!fs.length || (fs.length === 1 && col.hasAttribute('data-no-toc'))) return; /* data-no-toc : page d'une seule fiche, affichée directement */
+    var nav = document.createElement('nav'), titreListe = col.closest('[lang="en"]') ? 'Fiches on this page' : 'Fiches de ce thème';
+    nav.className = 'toc'; nav.setAttribute('aria-label', titreListe);
+    var h = document.createElement('h3'); h.textContent = titreListe; nav.appendChild(h);
     var ol = document.createElement('ol');
     fs.forEach(function(f){
       var li = document.createElement('li'); if (f.classList.contains('sous')) li.className = 'sous';
+      li.setAttribute('data-fiche', f.id);
       var a = document.createElement('a'); a.href = f.getAttribute('data-toc-href') || '#' + f.id; a.textContent = f.querySelector('h3').textContent; li.appendChild(a);
       var st = f.querySelectorAll('.badges .b'), df = f.getAttribute('data-toc-def');
       if (df) { var sp = document.createElement('span'); sp.className = 'def'; sp.textContent = df; a.appendChild(sp); } /* fiche de définition : la définition remplace la pastille */
@@ -4395,6 +4401,13 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
       ol.appendChild(li);
     });
     nav.appendChild(ol); col.insertBefore(nav, col.firstChild);
+  });
+
+  /* ---------- chaque fiche s'ouvre dans un nouvel onglet : liens des listes, et liens d'une fiche vers une autre fiche ou une page du site ---------- */
+  document.querySelectorAll('.view .toc a[href], .view .fiche a[href]').forEach(function(a){
+    var h = a.getAttribute('href');
+    if (a.target || !(h.charAt(0) === '#' ? document.getElementById(h.slice(1)) || document.getElementById('v-' + h.slice(1)) : /^[^:]+\.html(#|$)/i.test(h))) return;
+    a.target = '_blank'; a.rel = 'noopener';
   });
 
   /* ---------- compteurs : recalculés d'après les fiches présentes dans la page ---------- */
@@ -4412,6 +4425,10 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     if (em && total) em.textContent = total;
   })();
 
+  var retours = {}; /* liens « ← » d'origine de chaque vue */
+  views.forEach(function(v){
+    retours[v.id] = Array.prototype.map.call(v.querySelectorAll('.back'), function(b){ return { b:b, href:b.getAttribute('href'), texte:b.textContent }; });
+  });
   function show(){
     var h = decodeURIComponent((location.hash || '').replace(/^#/, '')) || 'accueil';
     var target = null, id = h;
@@ -4429,7 +4446,22 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
       if (l.getAttribute('href') === '#' + id) l.setAttribute('aria-current','page'); else l.removeAttribute('aria-current');
     });
     views.forEach(function(v){ v.hidden = (v.id !== 'v-' + id); });
-    if (target) { target.scrollIntoView(); } else { window.scrollTo(0, 0); }
+    /* une seule fiche visible : celle de l'adresse (ou l'unique fiche de la page) ; sinon, seulement la liste */
+    var liste = vw && vw.querySelector('.toc'), fiche = target ? target.closest('.fiche') : null;
+    if (!fiche && vw && !liste) fiche = vw.querySelector('.fiche');
+    document.querySelectorAll('.fiche.seule').forEach(function(f){ if (f !== fiche) f.classList.remove('seule'); });
+    if (fiche) fiche.classList.add('seule');
+    var nomVue = vw && vw.querySelector('.thead h2') ? vw.querySelector('.thead h2').textContent.trim() : '';
+    if (vw) {
+      var une = !!(fiche && liste);
+      vw.classList.toggle('une-fiche', une);
+      (retours[vw.id] || []).forEach(function(x){
+        x.b.setAttribute('href', une ? '#' + id : x.href);
+        x.b.textContent = une ? '← ' + nomVue : x.texte;
+      });
+    }
+    document.title = (fiche && fiche.querySelector('h3') ? fiche.querySelector('h3').textContent.trim() + ' · ' : nomVue ? nomVue + ' · ' : '') + 'CultureGSite';
+    if (target && target !== fiche) { target.scrollIntoView(); } else { window.scrollTo(0, 0); }
   }
   window.addEventListener('hashchange', show);
   show();
@@ -4444,7 +4476,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     var h = f.querySelector('h3'); if (!h) return;
     var vue = f.closest('.view'), tid = vue ? vue.id.slice(2) : '';
     var texte = f.textContent.replace(/\s+/g,' ').trim();
-    index.push({ id:f.id, titre:h.textContent.trim(), theme:themes[tid] || '', texte:texte, nt:norm(h.textContent), nx:norm(texte) });
+    index.push({ id:f.id, url:f.getAttribute('data-toc-href') || '', titre:h.textContent.trim(), theme:themes[tid] || '', texte:texte, nt:norm(h.textContent), nx:norm(texte) });
   });
   Object.keys(themes).forEach(function(id){
     index.push({ id:id, titre:themes[id], theme:'Thème', texte:'', nt:norm(themes[id]), nx:'', estTheme:true });
@@ -4527,7 +4559,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     else {
       html += '<li class="r-compte" aria-hidden="true">' + res.length + (res.length > 1 ? ' résultats' : ' résultat') + (res.length > courant.length ? ' (les ' + courant.length + ' premiers)' : '') + '</li>';
       courant.forEach(function(e, i){
-        html += '<li role="presentation"><a role="option" id="r' + i + '" href="' + (e.url ? '' : '#') + esc(e.id) + '" data-i="' + i + '">' +
+        html += '<li role="presentation"><a role="option" id="r' + i + '" href="' + esc(e.url || '#' + e.id) + '"' + (e.estTheme ? '' : ' target="_blank" rel="noopener"') + ' data-i="' + i + '">' +
           '<span class="r-titre"><span>' + surligne(e.titre, termes) + '</span><span class="r-theme">' + esc(e.theme) + '</span></span>' +
           (e.estTheme ? '' : '<span class="r-extrait">' + extrait(e, termes) + '</span>') + '</a></li>';
       });
@@ -4545,7 +4577,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   }
   function aller(i){
     var e = courant[i]; if (!e) return;
-    if (e.url) { fermer(); location.href = e.url; return; }
+    if (!e.estTheme) { fermer(); q.blur(); window.open(e.url || '#' + e.id, '_blank', 'noopener'); return; } /* une fiche : toujours seule, dans un nouvel onglet */
     var meme = location.hash === '#' + e.id;
     fermer(); q.blur();
     if (meme) show(); else location.hash = e.id;
@@ -4592,18 +4624,28 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     if (m) { v = lire('famzak:quiz:culturegsite:video:' + m[1]); return v || {score:null, total:5}; }
     return null;
   }
+  function pastille(r, aFaire, prefixe){
+    var b = document.createElement('span');
+    b.className = 'quiz-etat' + (r.score === null ? '' : r.score === r.total ? ' ok' : ' fait');
+    b.textContent = r.score === null ? aFaire : (r.score === r.total ? '✓ ' : '') + prefixe + r.score + '/' + r.total;
+    b.title = 'Meilleur score au quiz, gardé sur cet appareil';
+    return b;
+  }
+  function afficher(){
+  document.querySelectorAll('.quiz-etat, .vig-quiz').forEach(function(b){ b.remove(); });
   var parTheme = {};
   document.querySelectorAll('.view.theme').forEach(function(vue){
-    var vus = {}, id = vue.id.slice(2), t = {faits:0, reussis:0, n:0};
+    var vus = {}, id = vue.id.slice(2), t = {faits:0, reussis:0, n:0}, parFiche = {};
+    function compter(art, r){ /* quiz de chaque fiche, pour la liste du thème */
+      var f = art && art.closest('.fiche'); if (!f) return;
+      (parFiche[f.id] = parFiche[f.id] || []).push(r);
+    }
     vue.querySelectorAll('a[href]').forEach(function(a){
       var href = a.getAttribute('href').split('#')[0], r = score(href);
       if (!r || vus[href]) return;
       vus[href] = 1; t.n++;
-      var b = document.createElement('span');
-      b.className = 'quiz-etat' + (r.score === null ? '' : r.score === r.total ? ' ok' : ' fait');
-      b.textContent = r.score === null ? '🎯 quiz à faire' : (r.score === r.total ? '✓ quiz ' : 'quiz ') + r.score + '/' + r.total;
-      b.title = 'Meilleur score au quiz, gardé sur cet appareil';
-      a.after(b);
+      a.after(pastille(r, '🎯 quiz à faire', 'quiz '));
+      compter(a, r);
       if (r.score !== null) t.faits++;
       if (r.score !== null && r.score === r.total) t.reussis++;
     });
@@ -4612,15 +4654,19 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
       if (!art || !vue.contains(art)) return;
       var r = lire('famzak:quiz:culturegsite:fiche:' + z.id) || {score:null, total:z.questions.length};
       t.n++;
+      compter(art, r);
       if (r.score !== null) t.faits++;
       if (r.score !== null && r.score === r.total) t.reussis++;
       var h = document.querySelector('#quiz-' + CSS.escape(z.id) + ' h4');
-      if (h) {
-        var b = document.createElement('span');
-        b.className = 'quiz-etat' + (r.score === null ? '' : r.score === r.total ? ' ok' : ' fait');
-        b.textContent = r.score === null ? 'à faire' : (r.score === r.total ? '✓ ' : '') + r.score + '/' + r.total;
-        h.append(' ', b);
-      }
+      if (h) h.append(pastille(r, 'à faire', ''));
+    });
+    vue.querySelectorAll('.toc li[data-fiche]').forEach(function(li){
+      var qs = parFiche[li.getAttribute('data-fiche')]; if (!qs) return;
+      if (qs.length === 1) { li.appendChild(pastille(qs[0], '🎯 quiz à faire', 'quiz ')); return; }
+      var ok = qs.filter(function(r){ return r.score !== null && r.score === r.total; }).length;
+      var b = pastille({score:null}, '🎯 ' + ok + '/' + qs.length + ' quiz réussis', '');
+      if (ok) b.className += ok === qs.length ? ' ok' : ' fait';
+      li.appendChild(b);
     });
     if (t.n) parTheme[id] = t;
   });
@@ -4632,11 +4678,14 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     var q = document.createElement('span');
     q.className = 'vig-quiz' + (t.reussis === t.n ? ' ok' : '');
     q.textContent = '🎯 ' + t.reussis + '/' + t.n + ' quiz réussis' + (t.reussis === t.n ? ' 🏆' : '');
-    var l = document.createElement('div');
-    l.className = 'vig-ligne';
-    c.before(l);
+    var l = c.closest('.vig-ligne');
+    if (!l) { l = document.createElement('div'); l.className = 'vig-ligne'; c.before(l); }
     l.append(c, q);
   });
+  }
+  afficher();
+  /* un quiz terminé dans l'onglet d'une fiche met à jour l'onglet de la liste resté ouvert */
+  window.addEventListener('storage', function(e){ if (!e.key || /^(famzak:quiz:culturegsite:|cgs-quiz-)/.test(e.key)) afficher(); });
 })();
 </script>
 <style>

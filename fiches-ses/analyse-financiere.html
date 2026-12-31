@@ -343,7 +343,7 @@ figure.sch figcaption{font-size:.86rem;color:var(--muted);margin-top:6px;text-al
 <p class="pg"><span class="lbl">Attention</span>Les seuils utilisés sont des repères généraux. Une conclusion sérieuse demande de comparer avec le secteur et les années précédentes.</p>
 </section>
 
-<aside class="memo"><h3>À retenir</h3><ul><li>Le <strong>compte de résultat</strong> descend du chiffre d'affaires au résultat net : marge brute → valeur ajoutée → EBE → résultat d'exploitation → résultat net.</li><li>Le <strong>bilan</strong> montre ce que l'entreprise possède (actif) et qui l'a financé (passif). <strong>Dette nette = dettes financières − trésorerie.</strong></li><li><strong>Bénéfice ≠ trésorerie</strong> : le BFR (stocks + clients − fournisseurs) peut vider la caisse d'une entreprise rentable.</li><li>Rentabilité : <strong>marge nette = résultat net ÷ CA</strong> ; <strong>ROE = résultat net ÷ capitaux propres</strong>.</li><li>Endettement : <strong>dette nette ÷ EBE</strong> en années (sain sous 2 à 3) ; <strong>gearing = dette nette ÷ capitaux propres</strong>.</li><li>Bourse : <strong>PER = cours ÷ BNA</strong> ; un PER bas n'est pas toujours une bonne affaire.</li><li>Un ratio se compare toujours <strong>au secteur et aux années précédentes</strong>.</li></ul></aside>
+<aside class="memo" id="a-retenir"><h3>À retenir</h3><ul><li>Le <strong>compte de résultat</strong> descend du chiffre d'affaires au résultat net : marge brute → valeur ajoutée → EBE → résultat d'exploitation → résultat net.</li><li>Le <strong>bilan</strong> montre ce que l'entreprise possède (actif) et qui l'a financé (passif). <strong>Dette nette = dettes financières − trésorerie.</strong></li><li><strong>Bénéfice ≠ trésorerie</strong> : le BFR (stocks + clients − fournisseurs) peut vider la caisse d'une entreprise rentable.</li><li>Rentabilité : <strong>marge nette = résultat net ÷ CA</strong> ; <strong>ROE = résultat net ÷ capitaux propres</strong>.</li><li>Endettement : <strong>dette nette ÷ EBE</strong> en années (sain sous 2 à 3) ; <strong>gearing = dette nette ÷ capitaux propres</strong>.</li><li>Bourse : <strong>PER = cours ÷ BNA</strong> ; un PER bas n'est pas toujours une bonne affaire.</li><li>Un ratio se compare toujours <strong>au secteur et aux années précédentes</strong>.</li></ul></aside>
 
 <section class="gloss" id="lexique" aria-labelledby="tl">
 <h2 id="tl">Lexique</h2>
@@ -389,6 +389,7 @@ figure.sch figcaption{font-size:.86rem;color:var(--muted);margin-top:6px;text-al
 </section>
 <div class="pager"><a href="economie-marches.html"><small>← Précédent</small>Économie et marchés</a><a class="nx" href="accueil-ses.html"><small>Retour →</small>Tous les thèmes</a></div>
 </main>
+<script src="../fiche-seule.js"></script>
 <footer>CultureGSite · Fiches pour lycéens · Rouleo est une entreprise imaginaire ; les repères chiffrés sont des ordres de grandeur, pas des conseils d'investissement.</footer>
 <script>
 (function(){
@@ -468,7 +469,7 @@ figure.sch figcaption{font-size:.86rem;color:var(--muted);margin-top:6px;text-al
     }
   }
   document.addEventListener("keydown",function(e){
-    if(!root||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(!root||!root.offsetParent||e.ctrlKey||e.metaKey||e.altKey)return;
     var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))return;
     var r=root.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;
     var k=parseInt(e.key,10);

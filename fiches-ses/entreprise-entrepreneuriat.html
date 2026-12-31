@@ -195,13 +195,14 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px 18px 4
 <p class="ex"><span class="lbl">Exemple</span>Un livreur salarié d'une entreprise reçoit un salaire et des consignes. Un livreur indépendant facture ses courses mais gère son matériel et ses propres cotisations.</p>
 <div class="mots" aria-label="Mots-clés"><span>salariat</span><span>lien de subordination</span><span>indépendant</span><span>micro-entrepreneur</span></div>
 </article>
-<aside class="memo"><h3>À retenir</h3><ul><li>L'entreprise <strong>produit, crée de la valeur ajoutée, emploie et paie des impôts</strong>.</li><li><strong>Profit = chiffre d'affaires − coûts totaux</strong> ; seuil de rentabilité = coûts fixes ÷ (prix − coût variable unitaire).</li><li>Créer : <strong>idée → étude de marché → business plan → financement → statut → lancement</strong>.</li><li>Salarié : <strong>lien de subordination</strong> ; indépendant : <strong>autonomie et risque</strong>.</li></ul></aside>
+<aside class="memo" id="a-retenir"><h3>À retenir</h3><ul><li>L'entreprise <strong>produit, crée de la valeur ajoutée, emploie et paie des impôts</strong>.</li><li><strong>Profit = chiffre d'affaires − coûts totaux</strong> ; seuil de rentabilité = coûts fixes ÷ (prix − coût variable unitaire).</li><li>Créer : <strong>idée → étude de marché → business plan → financement → statut → lancement</strong>.</li><li>Salarié : <strong>lien de subordination</strong> ; indépendant : <strong>autonomie et risque</strong>.</li></ul></aside>
 <section id="quiz-sec" style="margin-top:34px">
 <h2 class="sec">Quiz d'évaluation</h2>
 <div class="quizbox"><div id="quiz"><noscript>Le quiz nécessite JavaScript.</noscript></div></div>
 </section>
 <div class="pager"><a href="finance-personnelle.html"><small>← Précédent</small>Finance personnelle</a><a class="nx" href="economie-marches.html"><small>Suivant →</small>Économie et marchés</a></div>
 </main>
+<script src="../fiche-seule.js"></script>
 <footer>CultureGSite · Fiches pour lycéens · Les chiffres des exemples sont donnés à titre d'illustration.</footer>
 <script>
 (function(){
@@ -281,7 +282,7 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px 18px 4
     }
   }
   document.addEventListener("keydown",function(e){
-    if(!root||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(!root||!root.offsetParent||e.ctrlKey||e.metaKey||e.altKey)return;
     var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))return;
     var r=root.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;
     var k=parseInt(e.key,10);

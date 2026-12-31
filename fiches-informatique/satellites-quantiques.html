@@ -215,7 +215,7 @@ details.rep[open] p{color:var(--ink)}
 <p class="pg"><span class="lbl">Attention</span>Méfie-toi de formules comme « le réseau de satellites quantiques de Thales » : aucun projet n'est un service opérationnel. Thales Alenia Space est une société commune de Thales (67 %) et Leonardo (33 %) ; l'ESA est distincte de l'Union européenne ; Eagle-1 n'est pas un projet de Thales Alenia Space.</p>
 <div class="mots" aria-label="Mots-clés"><span>ESA</span><span>EuroQCI</span><span>TeQuantS</span><span>QINSAT</span><span>QKD-GEO</span><span>SAGA</span><span>Eagle-1</span></div>
 </article>
-<aside class="memo"><h3>À retenir</h3><ul><li>Un satellite quantique <strong>transporte des photons</strong> : il ne calcule pas. Son usage réaliste aujourd'hui est la <strong>QKD</strong>, la fabrication de clés secrètes.</li><li>Dans une fibre, les pertes sont <strong>exponentielles</strong> (0,2 dB/km) et un photon ne s'amplifie pas ; depuis l'espace, la perte vient surtout de l'étalement du faisceau.</li><li>L'intrication donne des résultats <strong>corrélés mais aléatoires</strong> : aucun message n'est plus rapide que la lumière.</li><li>Dans BB84, on garde les positions à bases identiques (environ la moitié) ; un espion provoque environ <strong>25 % d'erreurs</strong>, et au-dessus d'environ 11 % on jette la clé.</li><li>La théorie est solide, le <strong>matériel</strong> est imparfait : aveuglement des détecteurs, nœud de confiance, sources à protéger.</li><li>QKD ou PQC ? L'ANSSI et ses partenaires placent la <strong>cryptographie post-quantique</strong> en priorité (2024). Les projets européens sont des <strong>démonstrateurs</strong>.</li></ul></aside>
+<aside class="memo" id="a-retenir"><h3>À retenir</h3><ul><li>Un satellite quantique <strong>transporte des photons</strong> : il ne calcule pas. Son usage réaliste aujourd'hui est la <strong>QKD</strong>, la fabrication de clés secrètes.</li><li>Dans une fibre, les pertes sont <strong>exponentielles</strong> (0,2 dB/km) et un photon ne s'amplifie pas ; depuis l'espace, la perte vient surtout de l'étalement du faisceau.</li><li>L'intrication donne des résultats <strong>corrélés mais aléatoires</strong> : aucun message n'est plus rapide que la lumière.</li><li>Dans BB84, on garde les positions à bases identiques (environ la moitié) ; un espion provoque environ <strong>25 % d'erreurs</strong>, et au-dessus d'environ 11 % on jette la clé.</li><li>La théorie est solide, le <strong>matériel</strong> est imparfait : aveuglement des détecteurs, nœud de confiance, sources à protéger.</li><li>QKD ou PQC ? L'ANSSI et ses partenaires placent la <strong>cryptographie post-quantique</strong> en priorité (2024). Les projets européens sont des <strong>démonstrateurs</strong>.</li></ul></aside>
 <section id="quiz-sec" style="margin-top:34px">
 <h2 class="sec">Quiz d'évaluation</h2>
 <div class="quizbox"><div id="quiz"><noscript>Le quiz nécessite JavaScript.</noscript></div></div>
@@ -235,6 +235,7 @@ details.rep[open] p{color:var(--ink)}
 </section>
 <div class="pager"><a class="nx" href="../index.html#informatique"><small>Terminé →</small>Retour à Informatique et technologies</a></div>
 </main>
+<script src="../fiche-seule.js"></script>
 <footer>CultureGSite · Fiches pour lycéens · Les chiffres sont arrondis ; les projets évoluent vite, vérifie les dates sur les sources.</footer>
 <script>
 (function(){
@@ -314,7 +315,7 @@ details.rep[open] p{color:var(--ink)}
     }
   }
   document.addEventListener("keydown",function(e){
-    if(!root||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(!root||!root.offsetParent||e.ctrlKey||e.metaKey||e.altKey)return;
     var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))return;
     var r=root.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;
     var k=parseInt(e.key,10);
